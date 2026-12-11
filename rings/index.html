@@ -211,6 +211,25 @@ body {
   border-left: 2px solid color-mix(in srgb, var(--warn) 45%, transparent);
 }
 
+/* dated entries that belong to the ring you clicked */
+.ents { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.ents li { font-size: 13px; line-height: 1.5; color: #d4dbd8; }
+.ent-h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ent-y {
+  font-family: var(--mono, ui-monospace, monospace); font-size: 11.5px;
+  color: var(--fg-3); letter-spacing: .04em; flex: none;
+}
+.ent-n { font-weight: 600; color: #eef3f1; }
+.ent-w { font-size: 11.5px; color: var(--fg-3); }
+.ent-s { margin: 3px 0 0; color: #c3ccc8; }
+.ent-c { font-size: 11px; color: var(--fg-3); margin: 3px 0 0; }
+.ent-more { font-size: 11.5px; color: var(--fg-3); margin: 2px 0 0; }
+/* a plain statement of what the writing on screen actually covers */
+.scope {
+  font-size: 11.5px; color: var(--fg-3); margin: 11px 0 0; padding-left: 9px;
+  border-left: 2px solid var(--line);
+}
+
 .sec { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .sec > h3 {
   margin: 0 0 9px; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase;
@@ -418,6 +437,7 @@ button:focus-visible, select:focus-visible, a:focus-visible, canvas:focus-visibl
         <button type="button" data-lvl="papa">Poppa Bear</button>
       </div>
       <p id="pNarrow" class="note" hidden></p>
+      <p id="pScope" class="scope" hidden></p>
       <div id="pBody"></div>
       <div id="pSections"></div>
       <nav id="pNav" aria-label="Move between slices">
@@ -4033,6 +4053,1690 @@ window.HOE_FRAMES = {
 
 /* Anytime Machine : chronology core
    Builds an infinitely subdividable tree of time windows and resolves content onto it. */
+/*
+ * Anytime Machine entities. Thread: "Across the Atlantic and back".
+ *
+ * African music carried west on slave ships, changed in the Americas, and in
+ * some cases carried back to Africa in a new shape. Every date here is drawn
+ * from the text of an article in the journal African Music, published by the
+ * International Library of African Music at Rhodes University. Not all of them
+ * are stated years. Where an article hedges, or names only a decade or a
+ * century, the date here is an estimate, the precision fields say so, and the
+ * dateNote reports what the article actually said. Where an author is arguing a
+ * case rather than stating a fact, the entity is marked contested and the note
+ * says who is arguing what. The peak field marks the best documented moment a
+ * source gives, not a measured high point. Where a source marks no such
+ * moment, peak simply repeats the start year.
+ */
+
+window.HOE_ENTITIES_ATLANTIC = [
+  {
+    id: "songs-of-derision-west-africa",
+    name: "West African songs of derision",
+    also: ["songs of derision", "derision songs"],
+    region: "africa",
+    where: "West Africa, the coast and inland country from Senegal round to Nigeria",
+    kind: "tradition",
+    start: 1750,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "contested",
+    dateNote: "Theodore van Dam gives no date at all for these songs in Africa. He writes only that jazz rhythm 'may probably be traced back directly to West Africa', so the start year here is pinned to the one dated event he does name, the importing of slaves into Trinidad in the second half of the 18th century. His article is in African Music Society Journal volume 1 number 1.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1750,
+    note: "A song could cost you money. In parts of West Africa singers made songs that mocked one person by name, and van Dam writes that a victim sometimes paid the local singers to stop. People carried these songs west on the slave ships. Van Dam argues they became the base of many blues songs, and of calypso in the West Indies. He is building a case, not reporting a settled fact, and he puts no date on anything in Africa itself. Other writers in this journal are more careful about such claims.",
+    soWhat: "Van Dam says these songs mixed home dialects with the language of the masters, and that this is how the patois speech of the West Indies grew, from French Creole in Haiti to Papiamento in Curacao.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "trinidad-calypso",
+    name: "Calypso in Trinidad",
+    also: ["Calypso", "Paseo"],
+    region: "americas",
+    where: "Trinidad, an island just off the north coast of South America",
+    kind: "music",
+    start: 1797,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Van Dam never says when calypso began. The dated facts in his article belong to the island, not the music: Spanish rule passed into British hands in 1797 and slavery was officially abolished by 1807. The oldest calypso records he could find were issued around 1922 and around 1925.",
+    from: [{ "id": "songs-of-derision-west-africa", "how": "grew out of" }],
+    to: [],
+    influence: [],
+    peak: 1797,
+    note: "Drums were banned, so people sang. Van Dam writes that most of Trinidad's slaves were brought by the Spanish in the second half of the 1700s. The island passed to Britain in 1797, and slavery was officially abolished by 1807. French planters came too, so the mocking songs were first sung in French Creole, a mixed everyday speech. Later singers used English. The beat is the paseo, which he calls a medium fast rumba. Workers from India arrived in the early 1900s and became targets of the songs themselves.",
+    soWhat: "Van Dam says it seems fairly certain that early jazz and early West Indian music were similar and then grew apart. A band in England mixed the two, and he reports the blend worked in only a few cases.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "bamboula-st-thomas",
+    name: "The bamboula on St Thomas",
+    also: ["Bamboula"],
+    region: "americas",
+    where: "St Thomas, a trading island in the Virgin Islands, in the eastern Caribbean",
+    kind: "tradition",
+    start: 1847,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "contested",
+    dateNote: "Van Dam dates only the change, not the beginning: 'When slavery was abolished in 1847, the Bamboula took to the town and was universally performed.' He gives no date for the secret hill dances that came before, and he never says when or whether the dance stopped.",
+    from: [{ "id": "songs-of-derision-west-africa", "how": "grew out of" }],
+    to: [],
+    influence: [],
+    peak: 1847,
+    note: "Up in the hills above the town, people met in secret. Drums were forbidden on St Thomas, so the meetings were circle dances led by a woman they called the queen. Inside the circle they sang the local gossip and their complaints about their owners. The dance was called bamboula. When slavery was abolished in 1847 it came down into the town and everyone performed it. Van Dam adds that it may have been the same dance done in New Orleans in the early Congo Square days. He says only that the possibility exists.",
+    soWhat: null,
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "gumbe-drum-jamaica",
+    name: "The gumbé drum of the Jamaican Maroons",
+    also: ["goombah", "gumbay", "gumbe"],
+    region: "americas",
+    where: "the Maroon villages in the hills of Jamaica, in the Caribbean",
+    kind: "craft",
+    start: 1774,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Rachel Jackson's earliest written record is 1774, when the colonial historian Edward Long described 'the goombah'. She adds that it is widely accepted gumbé was thriving in Maroon communities from the first slave imports in the sixteenth century, and that Harrev wants proof from before 1795. So 1774 is a first sighting, not a beginning. Her article is in volume 9 number 2.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1795,
+    note: "Here is a drum with corners. The gumbé is a square wooden frame with animal skin, usually goat, stretched over it, and the big ones are sat on while they are played. Jackson says it began in the eighteenth century among the Maroons of Jamaica, people who ran from slavery and lived free in the hills. Round log drums were banned, because owners thought them heathen and dangerous and feared they could carry messages and stir up rebellions. A square frame needed carpentry, and Jackson says the ban on log drums no doubt helped the gumbé spread. How much older it is than 1774, nobody can prove.",
+    soWhat: "In 2009 the Charles Town Maroon drummers took the gumbé to Nova Scotia, where the rebels had been deported. Jackson says that shows the drum is still a potent symbol of Maroon culture.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "gumbe-freetown",
+    name: "The gumbé comes back to Freetown",
+    also: ["gumbay dancing"],
+    region: "africa",
+    where: "Freetown, the port city of Sierra Leone in West Africa",
+    kind: "music",
+    start: 1800,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Jackson gives 1800 as a flat year: about 400 of the 550 Jamaican Maroons deported to Nova Scotia in 1795 reached Freetown then. Her own text is inconsistent about the gap, saying 'Four years later' in one place and 'Eight years later in 1800' in another, so only the arrival year is used here. She follows gumbé there through the 1820s, an 1858 newspaper warning and reports up to 2010, so there is no end year.",
+    from: [{ "id": "gumbe-drum-jamaica", "how": "began when deported Maroons carried over the" }],
+    to: [],
+    influence: [],
+    peak: 1800,
+    note: "In 1795 the British shipped 550 rebel Maroons out of Jamaica to Nova Scotia in Canada. About 400 of the same people were then sent on to Freetown, a town in Sierra Leone built to receive freed people coming back to Africa. They landed in 1800 with the square drum. Jackson calls this the first time a music made a return trip to the continent. A history of Sierra Leone from 1868 records gumbé there in the 1820s, and in 1858 a church newspaper told readers to avoid gumbay dancing in all its forms.",
+    soWhat: "From Freetown the drum spread to at least fourteen more countries in West and Central Africa, carried by migrant workers. Jackson says that spread shows a cosmopolitan music scene long before Western labels brought in records.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "gome-ghana",
+    name: "Gome, the square drum in Ghana",
+    also: ["gome", "konkoma drums"],
+    region: "africa",
+    where: "the coast around Accra, the capital of Ghana in West Africa",
+    kind: "music",
+    start: 1900,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Jackson writes, 'In approximately 1900 gome was introduced to Ghana by Ga artisans who had previously been working in the Cameroons and Belgian Congo area.' The word approximately is hers, so the year is a rough marker inside a wider period of migrant work she dates from 1885 to 1908.",
+    from: [{ "id": "gumbe-freetown", "how": "was most likely learned from Sierra Leoneans who kept up the" }],
+    to: [],
+    influence: [],
+    peak: 1900,
+    note: "The same square drum turns up in Ghana under a new name, gome. It is played with the hands and the feet together, with a bell keeping time. Jackson says Ga craft workers brought it home from jobs in Cameroon and the Congo around 1900, most likely learning it from Sierra Leoneans working there too. The oldest Ga gome songs are sung in Pidgin English, which supports that route. Today Ghanaians treat gome as an old Ga tradition. Its trip across the Atlantic and back has been forgotten there, while in Guinea Bissau it is still remembered.",
+    soWhat: "Jackson calls gome one of the main roots of highlife, the first popular style shared right across Africa. She says that through highlife the gumbé has indirectly reached many parts of the continent.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "west-african-bowed-lute",
+    name: "The bowed lute of West Africa",
+    also: ["African fiddle", "one string fiddle"],
+    region: "africa",
+    where: "the dry grassland belt of West Africa, in countries such as Nigeria, Niger and Senegal",
+    kind: "craft",
+    start: 1050,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Jacqueline Cogdell DjeDje writes that the bowed lute in West Africa 'dates to possibly the eleventh century'. Possibly is her own word, and she names a century rather than a year, so 1050 is only a marker inside it. Her article was published in this journal in 2020, in volume 11 number 2.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1050,
+    note: "A fiddle is a sound box with a string and a bow, and West Africa has had them a long time. DjeDje writes that the bowed lute there may go back to the eleventh century, which would make its African history about as long as its European one. She is careful to say possibly. Different societies gave the instrument different jobs, so many separate fiddle traditions grew up, and plenty of them are still played now. This matters because it changes who gets the credit when people talk about fiddles in America.",
+    soWhat: null,
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "appalachian-black-fiddling",
+    name: "Black fiddling in the Appalachians",
+    also: ["old time fiddling", "hillbilly music"],
+    region: "americas",
+    where: "the Appalachian Mountains and the farm country beside them, in the eastern United States",
+    kind: "music",
+    start: 1600,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "DjeDje writes that the fiddle 'was the most popular instrument among enslaved Africans from their arrival in North America in the seventeenth century through the end of slavery in the mid-nineteenth century'. That is a span of two hundred years, not a year, so the start here is only the century she names.",
+    from: [{ "id": "west-african-bowed-lute", "how": "may descend, by an argument not yet fully documented, from" }],
+    to: [],
+    influence: [],
+    peak: 1927,
+    note: "Most people picture a white player when they hear mountain fiddle music. DjeDje argues that many white fiddlers were taught by black ones, and that black players built a style of their own, with off beat phrasing, bent notes and a deliberately rough sound. She says plainly that this case has not been fully documented before, so it is an argument and not a settled fact. Jim Booker, born 1872, made the first commercial recordings by a rural black fiddler, in Indiana in April and August of 1927, playing in a mostly white band.",
+    soWhat: "To reach the hillbilly market, the record cover photo left Booker out and put the fiddle in the hands of the white manager, who had not played on it. DjeDje says he was never acknowledged.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "berimbau-brazil",
+    name: "The berimbau and the Angolan bow",
+    also: ["berimbau"],
+    region: "americas",
+    where: "the Recôncavo Baiano, the farm country inland of the coast in Bahia, Brazil",
+    kind: "craft",
+    start: 1700,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Tiago de Oliveira Pinto says he worked from 'the notion that there is a remote historical connection between the mbulumbumba musical traditions of the 18th and 19th centuries and that of the Brazilian berimbau', crediting Kubik in 1987. He calls the deep link pure hypothesis. The only flat dates in his article are his own fieldwork: Kubik recorded in Angola in July 1965, and the listening test in Brazil took place in September 1984.",
+    from: [],
+    to: [],
+    influence: [{"id":"mbulumbumba-angola-bow","how":"may be remotely connected to, though Pinto calls that pure hypothesis"}],
+    peak: 1700,
+    note: "A musical bow is a stick, a string and a gourd to make it loud. Brazil has one called the berimbau, played for capoeira, which is a fighting game. Angola has one called the mbulumbumba. Pinto says he wanted to test some assumptions about the historical, linguistic and organological links between the two bows, crediting Kubik in 1987 and Oliveira Pinto in 1986. Organological means the study of how instruments are built. In September 1984 he played young capoeira players and two masters in Bahia some Angolan bow recordings made in July 1965, and taped what they said. The deeper connection, in his own words, stays pure hypothesis.",
+    soWhat: "Pinto says the test revealed nothing about the deeper structure of the Angolan music. What the Brazilian players said told him about their own ideas of playing, and little about the other side.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "cuban-music-returns-to-africa",
+    name: "Cuban records reach West Africa",
+    also: ["Afro-Cuban music in Africa"],
+    region: "africa",
+    where: "the port cities of West Africa, Dakar in Senegal among them",
+    kind: "music",
+    start: 1930,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Rachel Jackson writes that 'Cuban music arrived in Africa in the 1930s and is often hailed as the proto-typical returned Caribbean music'. She names a decade, not a year, so 1930 only marks its opening.",
+    from: [],
+    to: [],
+    influence: [{ "id": "gumbe-freetown", "how": "reached the continent later than" }],
+    peak: 1930,
+    note: "Records travel further than drums. Jackson writes that Cuban music arrived in Africa in the 1930s and is often hailed as the prototypical returned Caribbean music. She says that title is wrong. Trinidad calypso reached Ghana in 1873, carried by West Indian soldiers, and the gumbé drum landed in Freetown in 1800. Gumbé spread through West and Central Africa by real people, not by recordings, and Jackson says that is unlike Cuban music. Still, she writes that Cuban styles went on to wield a deep and long lasting influence over popular music in the region, especially in the years around independence.",
+    soWhat: "Jackson writes that Cuban music, like gumbé, carried a modern city feeling that was not the colonisers', and that the new Creole classes in Africa could take it up as their own.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "orchestra-baobab",
+    name: "Orchestra Baobab",
+    also: ["Baobab"],
+    region: "africa",
+    where: "Dakar, the capital city of Senegal in West Africa",
+    kind: "network",
+    start: 1970,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Aleysia Whitmore writes that Orchestra Baobab was founded in 1970 in Dakar, broke up in the 1980s and reunited in 2001, and has toured regularly since, so there is no end year. Her interviews with the band were done in October 2011.",
+    from: [{ "id": "cuban-music-returns-to-africa", "how": "built its sound on" }],
+    to: [],
+    influence: [],
+    peak: 2001,
+    note: "Senegal became independent from France in 1960, and Cuban records were the sound of the moment. Orchestra Baobab started in Dakar in 1970 and made its name mixing Cuban dance rhythm with Senegalese tunes. Singer Rudy Gomis told Whitmore the band plays traditional music 'that we have salsized'. The players also say the music was theirs to begin with. Guitarist Latfi Benjeloune told her that Cuban music is already African and that it came from them. That is a claim about who owns a sound, and Whitmore reports it as a claim.",
+    soWhat: "Whitmore found the band left the sabar drums out of its line up. She writes that holding traditional music at arm's length lets Baobab be heard as modern and international.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "morna-cape-verde",
+    name: "The morna of Cape Verde",
+    also: ["morna"],
+    region: "africa",
+    where: "the Cape Verde islands, in the Atlantic about 370 miles off the coast of West Africa",
+    kind: "music",
+    start: 1840,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Susan Hurley-Glowa writes that the form 'was gestated in the early 1800s, and took the name morna by around about 1840', and later that it emerged in Boa Vista 'around 1870'. The two statements do not line up and both are hedged, so the start year is soft. She also notes the islands were empty of people when the Portuguese came ashore 'around 1454', which is itself an approximate date.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1840,
+    note: "Cape Verde had nobody living on it. Hurley-Glowa notes that when Portuguese sailors came ashore around 1454 the islands were empty, and settling began about 1500, so the islanders themselves are a new people made from elsewhere. Their best known song is the morna, slow and prized for its poetic words. The Cape Verdean composer and scholar Vasco Martins argues that the morna is a local hybrid, fusing two nineteenth century Luso African song forms, the modinha and the lundu. Luso African means Portuguese and African mixed. Hurley-Glowa calls his case persuasive. The name morna came in by around 1840. A songbook printed in Lisbon in 1910 holds mornas written between 1893 and 1907, still close to Brazilian tango.",
+    soWhat: "The morna and the coladeira were symbols of Cape Verdean identity even before independence in 1975. Cesaria Evora's records and tours brought both to audiences outside the islands.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  }
+];
+
+/*
+  Thread: "The bow that sings".
+  A hunting bow with one string, played as music. Found across southern and
+  central Africa in many forms: blown on through a quill, struck with a reed,
+  scraped, plucked, or rubbed, with the player's own mouth or a tied gourd as
+  the resonator. Probably the simplest instrument a person can make, and one of
+  the oldest. Almost none of these bows can be dated. The entries below use the
+  earliest dated written record found in each source article as the start year,
+  and every dateNote says so plainly. All dates are taken from the source texts
+  in the journal African Music, published by the International Library of
+  African Music at Rhodes University.
+
+  The peak field is not a measured high point. It marks the best documented
+  moment in the source article, and where a source marks no such moment at
+  all it simply repeats the start year.
+*/
+
+window.HOE_ENTITIES_BOWS = [
+  {
+    id: "gora-khoikhoi-bow",
+    name: "The gora, the bow you play by breathing",
+    also: ["goura", "gorah", "gom-gom"],
+    region: "africa",
+    where: "the western Cape and the dry inland plains of South Africa",
+    kind: "music",
+    start: 1668,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Erica Mugglestone's note 2 calls Olfert Dapper's printed account of 1668 the earliest account of the gora, and says it was based on information dating back almost a decade. Her note 2 points on to her note 16, where she reports Theal's suggestion that Dapper's Cape informant probably was Georg Friedrich Wrede, who lived there from 1659 to 1665. The instrument itself gets no origin date in the article, so 1668 is the first paper record and not the first gora. No closing year is given either, because Kirby wrote in 1931 that he had heard \"not a few performers on the gora\".",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1668,
+    note: "Here is a bow you play by breathing. The gora is a slender bow with one string and a split feather quill tied to that string. The player holds the quill between parted lips and breathes hard in and out, which shakes the quill and the string with it. It is the only African instrument sounded by blowing on a string. Herdsmen played it alone, hour after hour, watching cattle. A player cannot sing and play at the same time. Mugglestone treats the lesiba, a straighter stave, as a near relative and not another name for the gora. Nobody can say how old it is. Travellers and scholars have been writing about it for three centuries.",
+    soWhat: "Mugglestone could trace only one other blown string instrument anywhere, a reported Indonesian one that the writer who mentioned it never saw. She finds no reason to think the two are connected.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "kolb-gom-gom-1719",
+    name: "Peter Kolb's account of two Khoikhoi bows",
+    also: ["Caput Bonae Spei Hodiernum", "the grand gom-gom"],
+    region: "africa",
+    where: "the Cape of Good Hope, written up and printed in Nuremberg in Germany",
+    kind: "writing",
+    start: 1705,
+    end: 1719,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "Mugglestone gives Kolb's dates at the Cape as 1705 to 1713, and 1719 as the year his book was published in Nuremberg. Her article is in African Music, volume 6 number 2.",
+    from: [{"id":"gora-khoikhoi-bow","how":"devotes four paragraphs to describing"}],
+    to: [],
+    influence: [],
+    peak: 1719,
+    note: "Peter Kolb was a German astronomer who lived at the Cape of Good Hope from 1705 to 1713. In 1719 he published a long book about the place. Four of its paragraphs describe musical bows, and he calls them all gom-gom. One is plainly the gora. The other has half a coconut shell tied on as a resonator, which is a hollow cup that makes the sound louder and lets the player pick out notes. From La Caille's posthumous volume of 1763 to Kirby in the 1930s, writers called Kolb lazy and untrustworthy. Mugglestone reads his German again and finds the description careful and clear.",
+    soWhat: "Kolb wrote about Western Cape Khoikhoi groups that smallpox virtually wiped out in 1713, the year he sailed home. His four paragraphs are much of what is left of their bow music.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "grand-gom-gom-engraving",
+    name: "The copperplate that invented an instrument",
+    also: ["Kolb plate seventeen"],
+    region: "europe",
+    where: "engraved in Germany, copied later in Amsterdam, from notes sent home from the Cape",
+    kind: "craft",
+    start: 1719,
+    end: 1723,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "Both years are Mugglestone's. The plate came out with the 1719 Nuremberg book, and she says that illustration \"served as a model for subsequent sketches\", two of them by Bernard Picart in 1723, which is the closing year here. The further copied sketch she describes sits in the 1783 reprint of Picart, so 1783 is an edition date and not a date of fresh copying.",
+    from: [{"id":"kolb-gom-gom-1719","how":"was printed as plate seventeen in"}],
+    to: [],
+    influence: [],
+    peak: 1723,
+    note: "Kolb's book carried twenty one copperplates, which are prints pressed from engraved metal. Plate seventeen shows a dance, and beside it a close up of the second bow. Mugglestone thinks the engraver probably worked in Germany from written notes and had almost certainly never seen a musical bow. He hung the coconut shell on the string, like a bead on a necklace, where it would deaden the sound and tip over. She calls the picture a fiction. Worse, later artists copied it. In the 1783 reprint of Picart's sketches two players hold their bows upside down, one like a violin.",
+    soWhat: "Balfour in 1902 and Kirby in the 1930s both read Kolb's words through this picture. Kirby then searched the whole of South Africa for the instrument it shows and found not a trace.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "burchell-gora-sketch",
+    name: "William Burchell draws a gora player",
+    also: ["Travels in the Interior of Southern Africa"],
+    region: "africa",
+    where: "the interior of southern Africa, travelling out from the Cape",
+    kind: "writing",
+    start: 1810,
+    end: 1824,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Mugglestone's note 23 says Burchell travelled through South Africa in 1810 to 1812, and her source list dates his Travels in the Interior of Southern Africa to 1822 to 1824. The span here joins two separate things: it opens with the first year of the journey and closes with the last year of the publication, with ten undocumented years in between. The peak marks 1822, the year the publication span opens, which is not the same as saying a first volume appeared that year.",
+    from: [{"id":"gora-khoikhoi-bow","how":"drew, described and wrote down the music of"}],
+    to: [],
+    influence: [],
+    peak: 1822,
+    note: "William Burchell travelled inland from the Cape between 1810 and 1812. He wrote a long description of the gora, drew a player the source calls a Bushman, and wrote the music down in notes. Kirby read the grip off that drawing in 1935. He saw the quill end sitting in front of the mouth, held in the spread left hand. Two fingers braced hard against the upper lip, to keep the stave off the chin. One finger was pushed into the ear. Kirby thought the hold strange, because he had learned on a straight staved lesiba instead.",
+    soWhat: "Reading the drawing, Kirby decided the odd grip was the only effective way to hold a gora steady without bending the thin stave and so changing the note.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "princess-magogo-kadinuzulu",
+    name: "Princess Constance Magogo kaDinuzulu",
+    also: ["Magogo", "Princess Magogo"],
+    region: "africa",
+    where: "kwaPhindangene, on the hills above Mahlabathini in Zululand, South Africa",
+    kind: "person",
+    start: 1900,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "David Rycroft gives her birth year as 1900 and the place as the Usuthu royal homestead at Nongoma. He gives no death year, because she was living when he wrote. He visited her again in December 1974 and she told him, with a smile, that he was lucky she was still alive. The closing year is therefore left open rather than guessed.",
+    from: [],
+    to: [],
+    influence: [{"id":"ugubhu-zulu-bow","how":"was the last known player of"}],
+    peak: 1964,
+    note: "Princess Magogo was born in 1900 into the Zulu royal line. Her father was the paramount chief Dinuzulu. She said she learned her songs as a small girl in the huts of her grandmothers, the widowed queens of King Cetshwayo, and from her mother and her mother's co-wives. She sang and played the ugubhu, a tall bow with one string and a gourd tied near the bottom. Her voice seems to have covered about three octaves. Hugh Tracey first recorded her in 1939. In 1964 Rycroft stayed several weeks at Mahlabathini and she sang over 120 songs for him. She made at least one bow herself.",
+    soWhat: "She was the music adviser on the film Zulu, and Rycroft credits the authenticity of its traditional music to her. Her songs also went out on records and on South African radio.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "ugubhu-zulu-bow",
+    name: "The ugubhu, the classical Zulu gourd bow",
+    also: ["gubo", "ligubhu", "uhadi"],
+    region: "africa",
+    where: "Zululand, in the east of South Africa",
+    kind: "music",
+    start: 1830,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Rycroft gives no origin date. His earliest dated sighting is Captain Gardiner, who noted such an instrument in the 1830s, in the time of Dingane, so 1830 stands for that decade and not for the making of the first ugubhu. His book is dated 1836 in Rycroft's note 140, so the decade marker is a choice. Rycroft also reports an apparently identical bow among Ngoni people in Malawi and Zambia, who moved north early in the nineteenth century, and treats that as evidence of its age. The alias uhadi comes from Dargie's article, not from Rycroft's, which treats uhadi as the Xhosa bow.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1830,
+    note: "The ugubhu is a Zulu bow up to two metres long. Its single string is not divided, and a hollow gourd about 18 centimetres across is tied near the bottom of the stave. The string was twisted from hairs out of a cow's tail. The player holds the gourd so its hole faces the left breast. Opening and closing it slightly seems to lift out the overtones, the faint higher notes hiding inside one plucked string. Princess Magogo called it the classical Zulu instrument for singing alone. By the 1970s Rycroft knew of no other player.",
+    soWhat: "Dargie ties the semitone shift of this bow to the six note scale of the amahubo, the Zulu royal songs. He thinks its Xhosa twin shaped Xhosa singing the same way.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "umakhweyane-braced-bow",
+    name: "Umakhweyane, the bow with its string pinched in two",
+    also: ["umakhweyana", "makhoyane", "xitende"],
+    region: "africa",
+    where: "Zululand and Swaziland, and across the border into Mozambique",
+    kind: "music",
+    start: 1700,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Rycroft says this type of bow was noted in the early eighteenth century in Mozambique by the Jesuit priest Filippo Bonanni, which is where 1700 comes from, and that from an illustration by Angas published in 1849 it seems that the Zulu must have got it some time before that date. Neither he nor Dargie gives any origin date, and Magogo and Kirby both treat the Zulu adoption as recent.",
+    from: [],
+    to: [],
+    influence: [{"id":"ugubhu-zulu-bow","how":"is more widely played than"}],
+    peak: 1700,
+    note: "Umakhweyane is the Zulu name for a bow with the gourd tied at the middle of the stave and the string pinched into two unequal parts by a loop of wire. Splitting the string gives the player two base notes instead of one, so there are two chords to move between. It is easier to hold than the ugubhu and it spread much further, north as far as Uganda. Princess Magogo played it ably but said it was not truly Zulu, and that it came from the Tsonga of Mozambique.",
+    soWhat: "Dargie says this bow brought at least one new six note scale into Zulu music. He thinks its shift of tonality can be heard in Juluka's song Heart of the Dancer.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "umrhubhe-friction-mouthbow",
+    name: "Umrhubhe, the bow the girls rubbed",
+    also: ["umqangi", "umqunge", "umqangala", "inkinge"],
+    region: "africa",
+    where: "the Lady Frere and Mpondo districts of the Eastern Cape, South Africa",
+    kind: "music",
+    start: 1800,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Dave Dargie gives the instrument no date at all. He argues it probably has a San ancestry, and says the Thembu of the Glen Grey district lived in close contact with the San people of Madoor in the first half of the nineteenth century, so 1800 stands for that contact and nothing more. He also quotes Kirby's 1968 book calling the simpler Mpondo form undoubtedly the earlier one.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1980,
+    note: "Umrhubhe is a small Xhosa bow, usually strung with brass wire, which is copper mixed with zinc. The player rubs the string with a reed or a scraped stick and uses her own mouth as the resonator. It was mostly a girls' instrument, and a young woman might carry hers wedged into her head dress. The clever part is that some players whistle a second tune over the top while the bow is sounding. Dargie went looking for that near Lady Frere around 1980 and found women who could do it.",
+    soWhat: "Madosini told Sazi Dlamini that this bow was a girl's way into traditional learning, and that playing it well gave her standing among the women. Dargie says an outsider misses that.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "umngqokolo-overtone-singing",
+    name: "Umngqokolo, singing the bow with your throat",
+    also: ["umngqokolo ngomqangi", "uku-ngqokola"],
+    region: "africa",
+    where: "Ngqoko village, near Lumko Mission south of Lady Frere, Eastern Cape",
+    kind: "tradition",
+    start: 1899,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Dargie's earliest written source is Kropf's Kafir-English Dictionary of 1899, which defines uku-Ngqokola as singing in a hoarse bass voice, producing the sound far back in the throat, so 1899 is the first paper record and not a beginning. The overtone form is not dated anywhere in the article. Hansen judged it not as old as the growled form, and Dargie treats that as a guess.",
+    from: [{"id":"umrhubhe-friction-mouthbow","how":"is sung in imitation of"}],
+    to: [],
+    influence: [],
+    peak: 1983,
+    note: "Umngqokolo is a Xhosa way of singing two things at once. The singer growls a very deep note far back in the throat, then shapes the mouth to pull the faint high notes out of it, so a melody floats over a drone. One style is named after the bow. Nowayilethe Mbizweni called it umngqokolo ngomqangi, which means to sing in the manner of the umrhubhe. She said she taught herself, copying boys who hold a buzzing beetle inside the mouth. On 15 November 1983 she and Nofirst Lungisa walked into Lumko and sang it.",
+    soWhat: "Dargie brought this to notice as an African kind of overtone singing. He says perhaps the Xhosa are the only musicians in Africa who do it, and he writes that as a perhaps.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "chipendani-shona-bow",
+    name: "The chipendani and the boys with the cattle",
+    also: ["zvipendani", "chipendane"],
+    region: "africa",
+    where: "the rural districts of Zimbabwe, from Buhera to Guruve",
+    kind: "music",
+    start: 1920,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Jennifer Kyker gives no origin date for the chipendani. Her earliest dated point is 1920, when Hugh Tracey first met the adult player Baba Runesu Chipika, already working as a farmhand in Gutu, and Tracey painted him in 1931. So 1920 is the first record in her account rather than a beginning. The article text names no volume or number, so none is given here.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1920,
+    note: "The chipendani is a Shona bow with one string divided in two. The player uses the mouth as a resonator and lifts single overtones out above the two base notes. Boys made them out in the fields while minding cattle. Hugh Tracey labelled nearly all the bow music he collected self delectative, meaning played only for the player's own ear. Kyker shows the songs carry courtship, marriage and the business of cattle and labour instead. Compound Muradzikwa, born in 1943, stole his grandfather's bow and taught himself in 1955. The old man then taught him for six months and died.",
+    soWhat: "Brenner argues that the make and the playing of this bow give the basis of recent Shona music, its six note harmony. Kyker says it has also shaped Zimbabwean acoustic guitar music.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "mbulumbumba-angola-bow",
+    name: "Mbulumbumba, the Angolan gourd bow",
+    also: ["burumbumba"],
+    region: "africa",
+    where: "around Quilengues and Dinde in south western Angola",
+    kind: "music",
+    start: 1600,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Gerhard Kubik gives no origin date. He says that in the seventeenth and eighteenth centuries south western Angola was an important recruitment area for the deportation of enslaved workers to Brazil and Cuba, and that knowledge of these instruments travelled with the people, so 1600 marks the start of that period and not the start of the bow. His fieldwork week is firmly dated to 1965. Kubik never mentions the Brazilian berimbau here, and the article in this collection that does link the two calls that connection \"pure hypothesis\", so no such link is recorded.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1965,
+    note: "Mbulumbumba is a gourd bow from south western Angola. A calabash is braced hard against the stave and the string, which splits the string into two base notes about a whole tone apart. The player holds the mouth of the gourd near a bare chest and shifts it a little while striking, which makes overtones swell and fade. Gerhard Kubik recorded three kinds of bow there in 1965: the mbulumbumba, and two mouth bows called sagaya and ohonji. He notes that the instrument and its Angolan name are still known in Latin America, and that Fernando Ortiz wrote it down in Cuba as burumbumba.",
+    soWhat: null,
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  }
+];
+
+/*
+  Thread: The Indian Ocean, and a long argument.
+  Two things in one.
+  First, the music of the Indian Ocean islands and the Swahili coast:
+  sega, moutya, maloya, Zanzibar taarab, and the songs of the porters
+  who walked to the coast.
+  Second, a long scholarly dispute about whether the xylophone proves
+  that Africa and Indonesia were once in contact. The dispute entity
+  is the point of the thread. It takes no side.
+  All dates are drawn from the source article texts in am/, not from
+  outside knowledge. Publications are dated firmly. Claims about the
+  past are dated contestedly. Several dates here are estimates rather
+  than stated years, and in those cases the precision fields and the
+  dateNote say so plainly.
+  The peak field marks the best documented moment a source gives, not
+  a measured high point. Where a source marks no such moment, peak
+  simply repeats the start year.
+*/
+
+window.HOE_ENTITIES_INDIAN_OCEAN = [
+  {
+    id: "jones-xylophone-culture-indicator",
+    name: "Jones measures a Malinke xylophone",
+    also: ["Indonesia and Africa: The Xylophone as a Culture-Indicator"],
+    region: "africa",
+    where: "written in London, about xylophones from West Africa, the Congo, Uganda, Java and Siam",
+    kind: "writing",
+    start: 1960,
+    end: 1960,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "The essay gives its own place as African Music, Volume II, Number 3, page 36, and other articles in the same journal cite that issue as 1960.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1960,
+    note: "Here is a man with an oscillograph, a machine that draws sound as a wavy line. A.M. Jones tested a xylophone, which is a row of tuned wooden bars, brought to him in London by a Malinke musician. His table gives his Malinke xylophones nineteen and seventeen bars, tuned to a seven note scale with no small steps. That is the same odd scale used in Siam, and the pitches almost matched. Jones noted that Javanese pelog is nowadays tuned unequally, and called Java's older tuning an open question. He printed his tables and asked other scholars to confirm or confute him. He put Indonesian settlers in Africa not later than about A.D. 750, an impression only.",
+    soWhat: "Jones set one condition on any reply. Anyone who demolishes the evidence outside music must still account for the matching tunings, he wrote, or the argument does not stand.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "indian-ocean-xylophone-argument",
+    name: "The argument about the xylophone",
+    also: ["the Africa and Indonesia question", "the Indonesian influence dispute"],
+    region: "africa",
+    where: "in the pages of the journal African Music, about the two far shores of the Indian Ocean",
+    kind: "school",
+    start: 1960,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "The dates here are publication dates. Jones published in 1960 and 1964, Jeffreys in 1961, and Nurse's bibliography gives a review in 1966/7 and letters in 1968 and 1969. The end is left open because Uta Reuster-Jahn, writing in this journal in 2007, says the debate is not yet closed.",
+    from: [{"id":"jones-xylophone-culture-indicator","how":"began with the essay"}],
+    to: [],
+    influence: [
+      {"id":"jeffreys-negro-influences-indonesia","how":"was given a second side by"},
+      {"id":"jones-africa-and-indonesia","how":"was argued at book length in"},
+      {"id":"blench-indonesian-origins-review","how":"was reviewed and largely rejected in"},
+      {"id":"nurse-africa-indonesia-reconsidered","how":"was weighed up, long afterwards, in"}
+    ],
+    peak: 1964,
+    note: "Scholars can argue for decades and settle nothing. In 1960 a priest called A.M. Jones measured African xylophones, found tunings matching Java and Siam, and asked other scholars to confirm or confute him. In 1961 M.D.W. Jeffreys called the musical analysis excellent, then argued the opposite, that Arab slave ships carried African music east. Jones put his whole case in a book in 1964. Nurse called Jones tenable on sounds and words, and detailed enough to carry conviction, but weak elsewhere. Roger Blench called the West-Central African evidence thoroughly insubstantial, while accepting Indonesian contact with Madagascar and the east African coast before A.D. 500. In 2007 the debate was still described as open. This entry takes no side.",
+    soWhat: "Blench, who attacked the case, later allowed that the likeness between Asian and African xylophones still needs explaining, and raised a third possibility, that xylophones travelled from Africa to Asia.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "jeffreys-negro-influences-indonesia",
+    name: "Jeffreys turns the claim around",
+    also: ["Negro Influences on Indonesia"],
+    region: "africa",
+    where: "written about Africa, Arabia and the islands of Melanesia",
+    kind: "writing",
+    start: 1961,
+    end: 1961,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "A footnote in the reply cites Jones at African Music, Vol. II, No. 3. The reply itself sits in Vol. II, No. 4, which another article in the journal dates to 1961.",
+    from: [{"id":"jones-xylophone-culture-indicator","how":"was written to argue against"}],
+    to: [],
+    influence: [{"id":"indian-ocean-xylophone-argument","how":"gave two sides to"}],
+    peak: 1961,
+    note: "A reply came one year later in the same journal. M.D.W. Jeffreys praised the measurements and rejected the conclusion. He wrote that the boot is on the other foot. Arab traders carried African captives east across the Indian Ocean for more than fifteen hundred years, he said, so African music travelled east, not Indonesian music west. He pointed at boats, at bezoar stones, and at the dark skinned peoples of Melanesia. Later writers found his race reasoning wrong and the slave trade he described far too small. Still, his reply is what made this a real dispute.",
+    soWhat: "Jeffreys wrote that until Jones produced evidence as strong as his own, the verdict must be not proven. Nurse, who argued with him in print, judged Jeffreys' own case no more probable than Jones's.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "jones-africa-and-indonesia",
+    name: "Africa and Indonesia, the book",
+    also: ["Africa and Indonesia: the evidence of the xylophone"],
+    region: "africa",
+    where: "published in Leiden in the Netherlands, about both shores of the Indian Ocean",
+    kind: "writing",
+    start: 1964,
+    end: 1971,
+    startPrecision: "year",
+    endPrecision: "contested",
+    dateNote: "Nurse's bibliography gives Jones, Africa and Indonesia, Leiden 1964, and a footnote by Jones himself cites a Leiden 1971 printing. Blench writes of both a 1971 edition and a 1974 edition of the same book, so the closing year is not settled.",
+    from: [{"id":"jones-xylophone-culture-indicator","how":"grew out of the short essay"}],
+    to: [],
+    influence: [{"id":"indian-ocean-xylophone-argument","how":"carried the whole claim into"}],
+    peak: 1964,
+    note: "Jones turned a short essay into a long book, published in Leiden in 1964. It set xylophone tunings beside board games, folded iron bells, boat hulls, woven patterns and look alike words, page after page. A second edition added more. George Nurse said the musical part carried a great deal of conviction and the rest of it forfeited credibility. Hood said the tunings were worked out by averaging, which hides as much as it shows. Blacking said Jones described African xylophone builders' methods wrongly. Jones never answered Blacking in print, and answered Hood only in part, without naming him. This book is where the argument became famous.",
+    soWhat: null,
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "blench-indonesian-origins-review",
+    name: "Blench takes the evidence apart",
+    also: ["Evidence for the Indonesian Origins of Certain Elements of African Culture"],
+    region: "africa",
+    where: "a review written about instruments from Java, Thailand, Nigeria, Malawi and Madagascar",
+    kind: "writing",
+    start: 1982,
+    end: 1982,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "Uta Reuster-Jahn's bibliography, in Volume 8, Number 1 of this journal, dates the review to 1982. She gives it as African Music, 6(2):81-93, with the title this extract carries, and this extract itself begins at page 81. So the year is firm.",
+    from: [{"id":"jones-africa-and-indonesia","how":"was written to review and reject"}],
+    to: [],
+    influence: [{"id":"indian-ocean-xylophone-argument","how":"set out the case against Jones in"}],
+    peak: 1982,
+    note: "A careful review can take a big idea apart piece by piece. Roger Blench went through the evidence one item at a time. The Javanese kemanak, a folded iron clapper struck in pairs, is not the Ewe atoke, which is a bell hit with a rod. Xylophones do not show up in Thai manuscripts until about 1730. The board game is spread right across Africa and Eurasia, which Blench says points instead to a connection over the Eurasian land mass. He agreed that people did sail from Indonesia to Madagascar and the east African coast before A.D. 500. The West-Central African part of the case he called thoroughly insubstantial.",
+    soWhat: "Blench writes that it is an error of method to argue a link between cultures from objects alone, without evidence from language and plants, and that such arguments bring ethnomusicology into disrepute.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "nurse-africa-indonesia-reconsidered",
+    name: "Nurse looks back on the quarrel",
+    also: ["Africa and Indonesia Reconsidered"],
+    region: "africa",
+    where: "written looking back at a journal quarrel, from Africa and Papua New Guinea",
+    kind: "writing",
+    start: 1997,
+    end: 1997,
+    startPrecision: "contested",
+    endPrecision: "contested",
+    dateNote: "No year is printed in the extract. Nurse writes that about thirty years had passed since the letters of 1968 and 1969, and his newest citation is from 1994, so the late 1990s is a judgement rather than a stated date.",
+    from: [{"id":"indian-ocean-xylophone-argument","how":"sums up, thirty years later,"}],
+    to: [],
+    influence: [{"id":"jeffreys-negro-influences-indonesia","how":"answers, years after their letters in print,"}],
+    peak: 1997,
+    note: "Years later one of the arguers wrote the whole thing up calmly. George Nurse had fought Jeffreys in letters in 1968 and 1969, until the editor stopped the pages. Here he gives both sides. Jones, he says, is tenable on sounds and words, and loses credibility on ship building, cloth dyeing, metal working, patterns and the board game. Jeffreys, he says, was no more probable. He adds that studies of DNA do show genes moving from Indonesia into Africa, most likely by way of Madagascar, and none from Melanesia. Neither side could claim absolute victory, he writes, and the controversy has died away.",
+    soWhat: "Nurse reports that DNA studies show human genes moving from Indonesia into Africa, most probably through Madagascar, and none from Melanesia. He adds that few scientists now think Pacific and African black peoples share a close origin.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "sega-mascarene-islands",
+    name: "Sega of the Mascarene islands",
+    also: ["sega tipik", "primitive sega", "séga"],
+    region: "africa",
+    where: "Mauritius and Réunion, two islands in the Indian Ocean east of Madagascar",
+    kind: "music",
+    start: 1760,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Parent writes that the earliest record of African and Malagasy slave dances on Mauritius dates to the 1760s, so the opening date is a decade and not a year. Sega is still played, so the end is left open.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1964,
+    note: "Here is a dance that the plantation owners called lewd. Sega grew on Mauritius and Réunion among people brought there as slaves from Madagascar and from east Africa. Writers in the early 1800s call sega a Mozambican music, played on drums, on a musical bow and on a bamboo zither. The same musicians could play violin for their masters' ballroom parties, so the borrowing went both ways. After slavery ended, sega was tidied up and shown off. A big night of sega in Mauritius in 1964 presented it as a national tradition. Newer kinds mix it with reggae and with Bollywood songs.",
+    soWhat: "Parent places the Seychelles moutya, the Réunion maloya and the drum segas of Mauritius and Rodrigues all within the tradition of the primitive sega.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://doi.org/10.21504/amj.v11i2.2311"
+  },
+  {
+    id: "moutya-seychelles",
+    name: "Moutya of the Seychelles",
+    also: ["moutya otantik", "mutya"],
+    region: "africa",
+    where: "the Seychelles, a group of small islands in the Indian Ocean north east of Madagascar",
+    kind: "music",
+    start: 1770,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Parent dates the settling of the Seychelles from 1770 and argues that moutya grew from the slave music of the Mascarenes carried by those settlers. She also says the word moutya probably dates only from the twentieth century, and the oldest document naming it was written in 1940, so the start is an argument and not a record.",
+    from: [{"id":"sega-mascarene-islands","how":"was carried by settlers from"}],
+    to: [],
+    influence: [],
+    peak: 1977,
+    note: "Men and women gather on a Saturday night around a fire of coconut leaves. The drummers hold their drums near the flames to heat the skins and bring them up to pitch. One man makes up words to a tune everyone knows, the women answer in high voices, and the dancers come close but never touch. That is moutya. People settled the Seychelles from 1770, coming first from Mauritius and Réunion, then from Mozambique and the Swahili coast. After the Revolution the government put moutya on a stage and approved its words. Many Seychellois now call the staged version a music for tourists.",
+    soWhat: "Islanders call moutya the music of African slaves. Parent writes that it is difficult, if not impossible, to show that slaves brought it or passed it down unchanged, and quotes Chaudenson calling that belief a probable mistake.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://doi.org/10.21504/amj.v11i2.2311"
+  },
+  {
+    id: "maloya-reunion",
+    name: "Maloya of Réunion",
+    also: ["maloya servis", "maloya kabare"],
+    region: "africa",
+    where: "Réunion, a French island in the Indian Ocean east of Madagascar",
+    kind: "music",
+    start: 1930,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Parent writes that the word maloya appeared only in the 1930s, in the repertoire of the singer Georges Fourcade. So the start here is the decade when the name appears, not the age of the music, which is older and is not dated in the article.",
+    from: [],
+    to: [],
+    influence: [{"id":"sega-mascarene-islands","how":"was officially set apart from"}],
+    peak: 1930,
+    note: "Réunion is a French island in the Indian Ocean, east of Madagascar. Its drum music is called maloya. The word is young. It turns up in the 1930s in the songs of Georges Fourcade, used to mean the music of the black community there. One kind of maloya calls on the spirits of the dead, and that kind is tied to Malagasy and Indian rituals rather than to Africa. From the 1970s the Communist Party took maloya up as a protest music against rule from France. Sega, on the same island, stayed the polite choice for radio and records.",
+    soWhat: null,
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://doi.org/10.21504/amj.v11i2.2311"
+  },
+  {
+    id: "zanzibar-taarab",
+    name: "Taarab of Zanzibar",
+    also: ["tarab"],
+    region: "africa",
+    where: "Unguja and Pemba, the two Zanzibar islands off the coast of Tanzania",
+    kind: "music",
+    start: 1870,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Kiel gives Sultan Barghash's reign as 1870 to 1888 and reports the island account that he founded taarab there. She also notes that other scholars see several beginnings along the Swahili coast at once, so this start is the court version rather than a settled fact.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1905,
+    note: "Taarab is orchestra music from Zanzibar, two islands off Tanzania. It mixes Arabic, African, Indian, Latin, Indonesian and European sounds. The story told on the islands is that Sultan Barghash, who ruled from 1870 to 1888, sent a young man named Mohamed Ibrahim to Cairo to study. The new music was then kept inside the palace and forbidden outside it. Palace musicians taught others in secret. The first public club opened in 1905. In the 1920s Siti Bint Saad sang taarab in Swahili. She recorded in Bombay in 1928, and had two more sessions in 1929 and 1930. Scholars now treat the palace story as only part of the truth.",
+    soWhat: "Kiel writes that Barghash very likely built the foundation of a music later carried by radio, film and records. Taarab is now played, with changes, all along the Swahili coast.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "sukuma-nyamwezi-caravan-song",
+    name: "Songs of the caravan porters",
+    also: ["bapagati songs", "wapagazi songs", "ngoma ya safari"],
+    region: "africa",
+    where: "the roads from inland Tanzania to Bagamoyo and Zanzibar on the Swahili coast",
+    kind: "tradition",
+    start: 1820,
+    end: 1914,
+    startPrecision: "range",
+    endPrecision: "year",
+    dateNote: "Gunderson writes that Arab merchants began using these African routes in the 1820s and 1830s, so the start is a decade rather than a year. He ends his study at the outbreak of the First World War, when two railways and new roads removed the need for human porters.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1820,
+    note: "Listen for a song coming out of the forest, getting louder as it comes. Caravans walked from the Sukuma and Nyamwezi country, now central and northwestern Tanzania, to the Swahili coast, carrying ivory, salt, iron hoes and shells. Porters sang on the road to encourage each other and to break the monotony. They drummed all night, blew whistles, rang bells and fired guns at arrivals. A caravan could be four thousand men in single file, a mile long. Gunderson writes that men took this work for pay and for pride, and that porterage counted as a test of supreme manliness, even for the sons of kings. Enslaved people walked at the rear, in a separate group.",
+    soWhat: "The song Aliselema Alija is said to have begun with porters carrying chiefs. Gunderson writes that soldiers used it in the Second World War, and that Tanzania's youth service still sings it.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  }
+];
+
+/*
+ * Thread: One family of instruments, many names.
+ *
+ * The lamellophone is a small African instrument played by plucking tuned
+ * tongues of metal or cane with the thumbs. It is found across central and
+ * southern Africa under dozens of local names: mbira, likembe, kalimba,
+ * kankobele, luliimba, kalendi, sansi and many more. This thread follows the
+ * family as a whole, how far it spread, and the argument two scholars carried
+ * out in print over what the whole family should be called.
+ *
+ * Most of these instruments have no origin date. What they have is a date of
+ * documentation, the year a scholar wrote one down. The two are not the same
+ * thing, and every entity below says which it is.
+ *
+ * Not every date in these fields is a fact from a source. Where a source gives
+ * only a hedge, a round century or a publishing year, the number in the field is
+ * an inference or an estimate, and the dateNote for that entity says so plainly.
+ *
+ * The peak field marks the best documented moment for an entity, the year a
+ * source actually fixes something to, rather than a measured high point of use.
+ * Where no source marks such a year, peak is set equal to start.
+ *
+ * All sources are articles in the journal African Music, published by the
+ * International Library of African Music at Rhodes University.
+ */
+
+window.HOE_ENTITIES_LAMELLOPHONE = [
+  {
+    id: "mbira-family-age-unknown",
+    name: "How old is the mbira family? Nobody knows",
+    also: ["the plucked idiophones of Africa", "lamellophone family"],
+    region: "africa",
+    where: "central and southern Africa, with the oldest written notice from the lands behind the Mozambique coast",
+    kind: "tradition",
+    start: 1500,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Hugh Tracey wrote that every enquiry about the origin of the Shona mbira brought the answer that it came from pre-memory times, \"in other words at least before 1500 A.D.\", and that fixing a real date would need comparative study. The 1500 here is a ceiling, not a birthday.",
+    from: [],
+    to: [],
+    influence: [{"id":"mbira-dza-vadzimu","how":"has its earliest written notice in records of"}],
+    peak: 1560,
+    note: "Here is a whole family of instruments with no birthday. People pluck tuned metal or cane tongues with their thumbs, and they have done so for longer than anyone can remember. Hugh Tracey asked the Shona of Rhodesia, now Zimbabwe, where their mbira came from. The answer was always pre-memory times, which he read as at least before the year 1500. Portuguese records of about 1560 already call the instrument sweet sounding. Gerhard Kubik thought it was invented somewhere in central or southern Africa, and used the word probably. So the date stays open, and honest writers leave it open.",
+    soWhat: "With no dates to work from, Tracey borrowed von Hornbostel's rule that ritual use indicates great antiquity. He then read any purely secular mbira as a recent invention or an import.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "livingstone-sansa-misname",
+    name: "The word sansa gets into print",
+    also: ["the sansa error", "Expedition to the Zambesi"],
+    region: "africa",
+    where: "the lower Zambezi valley, in what is now Mozambique, written up in London",
+    kind: "writing",
+    start: 1865,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Hugh Tracey gives the publication year flatly: \"From the date of the publication of this volume (1865) onwards writers on the subject of African music have unquestioningly followed the Doctor.\" The book is David Livingstone's Expedition to the Zambesi, 1858-64.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1865,
+    note: "One mistake in one book can last a hundred years. In 1865 David Livingstone published his Zambezi expedition book. A woodcut shows two plucked instruments, and the small one is called sansa. Hugh Tracey could find nothing about it in Livingstone's own diaries, so he thought the note came from Livingstone's brother Charles, who was new to African languages and had probably misheard sansi. Writers copied the word for a century. Tracey said that in thirty years in the valley he never once heard a musician say sansa. Livingstone's companions Thomas Baines and James Stewart wrote kassanse, closer to the local word.",
+    soWhat: "Tracey says the wrong name reached ethnomusicologists and museum keepers, the very people who should give the instrument its rightful place in a catalogue. He wanted sansa discarded.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "mbira-naming-argument",
+    name: "Two scholars argue over a name",
+    also: ["A Case for the Name Mbira", "Generic Names for the Mbira"],
+    region: "africa",
+    where: "the pages of the journal African Music, with fieldwork from the Sudan to the Cape",
+    kind: "writing",
+    start: 1961,
+    end: 1965,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "Kubik dates Tracey's piece exactly: \"In African Music, Vol. 2, No. 4, 1961, Hugh Tracey published a list of names for the Mbira family.\" Kubik's own reply carries no year in its own text, but two bibliographies in this journal date it, Andrew Tracey's in African Music volume 5 number 2 and Kubik's own in volume 6 number 1, and both show it ran in volume 3 number 3 (1964) and volume 3 number 4 (1965).",
+    from: [{"id":"livingstone-sansa-misname","how":"was written to correct the error in"}],
+    to: [],
+    influence: [{"id":"mbira-dza-vadzimu","how":"rests part of its case on the development of"},{"id":"kalimba-eight-note","how":"lists among nearly a hundred local names that of"}],
+    peak: 1961,
+    note: "Two men worked out a naming problem in public. In 1961 Hugh Tracey published a case for calling the whole family mbira, listing instruments he had handled himself. He counted nearly a hundred names in use. He said sansa was a misnomer and that only mbira and likembe were true shared names. Tracey picked a winner, calling the case for mbira clear and watertight and giving it the first claim to recognition, while granting that the problem was still not solved. Gerhard Kubik answered with his own list from fourteen countries, and sorted the names into four word stems, kembe, limba, sanzhi and mbira. Kubik did not pick a winner.",
+    soWhat: "Kubik turned the two name lists into maps of four word stems spread across the continent. He says the same mapping should now be done for xylophones, harps, zithers and musical bows.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "likembe-box-lamellophone-spread",
+    name: "The likembe travels with workers",
+    also: ["kembe", "lukeme", "yekembe", "alikembe"],
+    region: "africa",
+    where: "the lower Congo river, then across central Africa to Uganda, Sudan, Cameroon and Angola",
+    kind: "craft",
+    start: 1800,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Gerhard Kubik hedges the origin himself: \"My guess is that it is a relatively recent, possibly an early 19th century offshoot of the family of African lamellophones.\" The firmer dates in his article are collecting dates, such as instruments taken from Ngbaka musicians in the years 1911-13.",
+    from: [],
+    to: [],
+    influence: [{"id":"mbira-dza-vadzimu","how":"belongs to the same family as"}],
+    peak: 1913,
+    note: "This one is a box with a lid, a hole in the back, and eight to twelve iron tongues. Gerhard Kubik thought it grew up near the lower Congo river, and he called an early nineteenth century date only a guess. What is better recorded is how it moved. Porters, mine workers and colonial servants carried it inland, and museums collected it from Ngbaka players between 1911 and 1913. It reached western Uganda, southern Sudan and Cameroon, changing its name as it went. One Angolan player simply defined it as the instrument you play while walking a long journey.",
+    soWhat: "Kubik calls it an instrument of the emerging working class, and interethnic for that reason. In Zaire the guitar began to replace it soon after the Second World War.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "kufuna-kandonga-tunings",
+    name: "Kufuna Kandonga tunes his likembe",
+    also: ["Kufuna Mwozi Kandonga"],
+    region: "africa",
+    where: "Chisende and nearby villages near Longa, in south eastern Angola",
+    kind: "person",
+    start: 1965,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Kubik gives the recording window plainly: the tunings were taped \"between 15th October and 26th November 1965\", during field research he dates to July to December 1965. The date is a date of recording, not of anything the boy invented.",
+    from: [{"id":"likembe-box-lamellophone-spread","how":"played the kind of box instrument described in"}],
+    to: [],
+    influence: [],
+    peak: 1965,
+    note: "A boy of about fifteen let a scholar watch him tune. In 1965 Gerhard Kubik travelled for six weeks in south eastern Angola with Kufuna Kandonga, who carried his likembe everywhere. Kubik taped the tuning five times, then A. M. Jones in London measured every note on a machine called a Stroboconn. Kufuna had learned the instrument from a man named Titima Vutale for thirty escudos. Vutale then left for Johannesburg to work in the mines. Kufuna himself had spent a year on a Portuguese coffee plantation in central Angola. He led a small group of boys who played together, one of them beating a sixteen pulse pattern on the body of the instrument with sticks.",
+    soWhat: "Measuring one boy's tuning gave a number for something heard in chorus singing too. Kubik says the thirds sit near 370 cents, halfway between a neutral third and a natural one.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "lala-kankobele-zambia",
+    name: "The Lala kankobele",
+    also: ["Kankobele", "Lala kalimba"],
+    region: "africa",
+    where: "Chibale, near Serenje in the Central Province of Zambia",
+    kind: "music",
+    start: 1929,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "The only early date is a documentation date. Marcel van Dijk cites A. M. Jones, \"who said the Lala Kankobele had eight keys in 1929 and had ten keys shortly before 1950\", while writing that the instrument \"was already part of the Lala musical culture for centuries\". So 1929 is the first written notice, not an origin.",
+    from: [],
+    to: [],
+    influence: [{"id":"kalimba-eight-note","how":"shares its eight note bottom row with"}],
+    peak: 1981,
+    note: "A board the size of a postcard, ten keys bent from bicycle spokes, and a piece of spider silk over a hole to make the sound buzz. Marcel van Dijk recorded the Lala of Chibale in Zambia in 1981. He says the kankobele had been part of Lala music for centuries, but the earliest written note of it is 1929, when a visitor counted eight keys. That is a record, not a birthday. The low keys sit in the middle and the high ones at both edges, so the two thumbs answer each other. Young players are now few.",
+    soWhat: "The eight note bottom row of this instrument uses a plan found across Zambia, Malawi, Mozambique, Zimbabwe and Congo. Van Dijk calls it a core plan that other instruments may come from.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "ndandi-arrives-chibale",
+    name: "The ndandi arrives in Chibale",
+    also: ["Ndandi"],
+    region: "africa",
+    where: "Chibale, near Serenje in the Central Province of Zambia",
+    kind: "music",
+    start: 1930,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Marcel van Dijk's date comes from spoken memory, not a document: \"According to several informants, the Ndandi was introduced in Chibale around 1930 and came to the Lala from the west.\" The same informants put its best years between 1935 and 1945.",
+    from: [],
+    to: [],
+    influence: [{"id":"lala-kankobele-zambia","how":"led players to add two upper keys to"}],
+    peak: 1935,
+    note: "Sometimes a new instrument really does arrive, and people remember when. Lala players told Marcel van Dijk that the ndandi came to Chibale from the west around 1930, and that it was most popular between 1935 and 1945. It looks much like the older kankobele but has thirteen keys laid out in a straight pitch order, low to high, so its music runs in steps rather than in answering halves. Nobody managed to play both well. Players said that after the ndandi came, two upper keys were added to the kankobele as well.",
+    soWhat: "Van Dijk reads this case as evidence that a borrowed instrument only takes hold when its music suits the music already there. The ndandi did not, and in time it dissolved.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "nsenga-kalimba-petauke",
+    name: "Nsenga kalimba music, taped in 1961",
+    also: ["Nsenga ndimba", "kalimba of Petauke"],
+    region: "africa",
+    where: "Petauke district in the Eastern Province of Zambia, then Northern Rhodesia",
+    kind: "music",
+    start: 1961,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "This is a recording date and nothing more. John Blacking writes that \"the recordings on which this analysis is based, were made between July 24th and August 7th, 1961, in the Petauke District of the Eastern Province of Northern Rhodesia.\" The music itself is older than the tape.",
+    from: [],
+    to: [],
+    influence: [{"id":"lala-kankobele-zambia","how":"is made in much the same way as"},{"id":"kalimba-eight-note","how":"belongs to the same family as"}],
+    peak: 1961,
+    note: "Two weeks of recording, and a whole way of playing written down. John Blacking taped Nsenga musicians in July and August 1961 in eastern Northern Rhodesia, now Zambia. The instruments are five inches long, held by the two first fingers, plucked by the thumbs alone. He studied two ndimba and five kalimba, and found that what holds a tune together is often the pattern the thumbs make, not the melody. One tune was a hand piano version of a Johannesburg dance called tsaba-tsaba, which Blacking says reached the country about 1945. Nobody claims 1961 as a starting date.",
+    soWhat: "Blacking devised a way of writing the two thumb parts under the tune, and hoped others would improve on it. Van Dijk later reworked his transcriptions and rejected one of his conclusions.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "lunda-kalendi-eight-reeds",
+    name: "A Lunda kalendi, eight reeds",
+    also: ["kalendi", "tulendi"],
+    region: "africa",
+    where: "the North Western Province of Zambia, then Northern Rhodesia",
+    kind: "craft",
+    start: 1963,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Marjory Davidson's short description carries no date at all in its text. The only date available is the volume it appeared in, African Music Vol. 3 No. 2, which Gerhard Kubik cites elsewhere in the same volume as 1963. That is a publishing date, not an age for the instrument.",
+    from: [],
+    to: [],
+    influence: [{"id":"kalimba-eight-note","how":"belongs to the same family as"}],
+    peak: 1963,
+    note: "Eight keys, a fan shaped board, and a gourd to sit it on. Marjory Davidson described a kalendi used by the Lunda of north western Northern Rhodesia, now Zambia. The board is cut from mukula, mushu or mukushi wood. The keys are made from nails heated in a fire and hammered flat, and a scrap of white spider web is stuck over a hole to buzz. Playing the keys in the order four, five, three, six, two, seven, one, eight gives a seven note scale. Hugh Tracey measured the scale for her. Her article carries no date for the instrument itself.",
+    soWhat: null,
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "mwera-luliimba",
+    name: "The Mwera luliimba",
+    also: ["nniimba", "Makonde/Mwera type lamellophone", "marimba ya mkono"],
+    region: "africa",
+    where: "Nachingwea district in south eastern Tanzania, and north eastern Mozambique",
+    kind: "craft",
+    start: 1914,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Uta Reuster-Jahn reports that the Mwera have no story about where it came from: \"It is just said to have always been there.\" The earliest firm date is a collecting date, instruments in the Berlin museum \"which were collected before 1914\", so 1914 stands only as a latest possible date for the written record.",
+    from: [],
+    to: [],
+    influence: [{"id":"mbira-dza-vadzimu","how":"is held apart by Kubik from the big instruments like"}],
+    peak: 1958,
+    note: "This one is carved from a single block of hard red mtumbati wood, with a roof shaped head. Seven broad iron keys are driven straight into the body, so the tuning can never be changed. The Mwera of south eastern Tanzania call it luliimba and say only that it has always been there. Museum collectors in Berlin had some before 1914, and Margot Dias bought one from a Makonde carver in 1958. Scholars thought it had died out until Uta Reuster-Jahn found players in 1987 and again in 1999. By then only old men played it.",
+    soWhat: "Kubik points to a likeness between this instrument and Indonesian metallophones, which would support A. M. Jones on Asian models for African ones. Blench showed Jones does not hold up, and the debate is still open.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  }
+];
+
+/*
+ * Thread: "The mbira leaves home".
+ *
+ * One family of plucked metal-key instruments from Zimbabwe and the lower
+ * Zambezi: where the oldest layout may sit, how it was documented by Hugh
+ * Tracey in the early 1930s and by his son Andrew Tracey from 1959 onward,
+ * how two men carried it to America at very different moments (Kamba Simango
+ * in 1914, Dumisani Maraire in 1968), how it came back out of an electric
+ * guitar in Zimbabwe, and how it turned into a suitcase-sized bass in the
+ * Caribbean.
+ *
+ * Every date here starts from the source article text, not from outside
+ * knowledge, and hedged dates are left hedged. Some are not firm facts even so.
+ * Where a source gives only a range, a round century or a spoken-memory span,
+ * the year in the field is an inference or an estimate drawn from it, and the
+ * dateNote for that entity says so in plain words.
+ *
+ * The peak field marks the best documented moment for an entity, the year a
+ * source actually fixes something to, rather than a measured high point of use.
+ * Where no source marks such a year, peak is set equal to start.
+ *
+ * Source files are the plain text extracts in the am/ folder; the report that
+ * accompanies this file names the sentence and the file for each entity.
+ */
+
+window.HOE_ENTITIES_MBIRA_CHAIN = [
+  {
+    id: "kalimba-eight-note",
+    name: "The eight note kalimba",
+    also: ["kalimba", "kankobele", "the original African mbira?"],
+    region: "africa",
+    where: "The lower Zambezi valley, in what are now Zimbabwe, Mozambique, Zambia and southern Malawi",
+    kind: "music",
+    start: 900,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Andrew Tracey writes that \"the kalimba must also be accepted as being of very great age, probably not less than a thousand years\" in African Music volume 5 number 2. The word probably is his, and he gives no find and no record to fix it, so the round year 900 here is a guess resting on his guess.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 900,
+    note: "Here is a small board of wood with eight metal keys on it, plucked with the thumbs. Three high keys and one low key sit under each hand. Andrew Tracey learned to play many kinds of mbira, which is the family name for these instruments, and found his fingers moving the same way on all of them. He argued that every mbira of the lower Zambezi can be reached from this eight key plan by adding, moving or dropping a few keys. He thought it was very old, probably more than a thousand years, but he said plainly that he could not prove it.",
+    soWhat: "A. M. Jones thought the mbira a small xylophone. Tracey says he has no evidence on this point beyond a weak negative, and calls his kalimba a candidate for the honour.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "mbira-dza-vadzimu",
+    name: "Mbira dza vadzimu, the mbira of the ancestors",
+    also: ["mbira dze midzimu", "madebe dza mhondoro", "mbira nhare"],
+    region: "africa",
+    where: "Shona country in central and eastern Zimbabwe, between the Zambezi and Limpopo rivers",
+    kind: "tradition",
+    start: 1500,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Hugh Tracey wrote in 1932 that every enquiry about the instrument's origin brought the answer that it came from pre-memory times, \"in other words at least before 1500 a.d.\", and that early Portuguese records of about 1560 call these instruments very sweet sounding. So 1500 is a ceiling on the date, not the date, and Tracey said fixing a real one would need comparative study. The Zimbabwe find and the split between the hands come from Andrew Tracey, \"Three tunes for mbira dza vadzimu\", African Music volume 3 number 2.",
+    from: [{"id":"kalimba-eight-note","how":"grew out of the key layout of"}],
+    to: [],
+    influence: [{"id":"great-zimbabwe","how":"may be the type whose ancient parts were found at"}],
+    peak: 1500,
+    note: "This is the mbira the Shona people play to call their ancestors. Its name means the notes of the ancients. All the low keys sit in the left hand and all the high ones in the right. The njari and most other types overlap the hands instead, though the Ndau mbira and the nsansi share the split. Andrew Tracey wrote that parts of ancient mbiras, probably of this kind, have been found at Zimbabwe, the old stone town, though he hedged that word probably. It is played at a bira, an all night ceremony where a spirit speaks through a person. Hugh Tracey quoted von Hornbostel, who held that ritual use is always an indication of great antiquity.",
+    soWhat: null,
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "njari-mbira",
+    name: "The njari, an mbira that travelled upriver",
+    also: ["njari dza Manjanja"],
+    region: "africa",
+    where: "Brought from Tete on the Zambezi in Mozambique to the Buhera district of eastern Zimbabwe",
+    kind: "craft",
+    start: 1750,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Hugh Tracey's 1932 report says the njari was imported from the Nyungwe of the Zambezi valley \"approximately 200 to 250 years ago\", and that the traders came through \"between 150 and 250 years ago\". Andrew Tracey later shortened this to \"about the middle of the eighteenth century\". The year 1750 is the middle of a wide, spoken-memory range.",
+    from: [{"id":"kalimba-eight-note","how":"is traced back by its note layout to"}],
+    to: [],
+    influence: [{"id":"mbira-dza-vadzimu","how":"has in many districts replaced"}],
+    peak: 1900,
+    note: "Two brothers walked a new sound home. Mesama and Gotowi, sons of a trader called Muroro who had married into a chief's family in Buhera, went down to Tete on the Zambezi to visit relatives. There they heard the njari, liked it, learned it, and carried it back. Buhera smiths were good, so copies were made and hawked round the country. The nickname for the brothers, Manjanja, imitates the sound. Hugh Tracey mapped where it had got to. By 1900 it had spread about a hundred miles in every direction from Buhera, and in many places it had replaced the older mbira.",
+    soWhat: "Hugh Tracey said the njari is of particular interest because its history, and the progress of its spread, can both be traced with a fair amount of certainty.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "hugh-tracey-rhodesia-survey",
+    name: "Hugh Tracey's Carnegie report on Shona music",
+    also: ["The native music of Southern Rhodesia", "The Mbira Class of African Instruments in Rhodesia (1932)"],
+    region: "africa",
+    where: "The districts of Southern Rhodesia, now Zimbabwe, and the Zambezi valley in Mozambique",
+    kind: "writing",
+    start: 1929,
+    end: 1933,
+    startPrecision: "contested",
+    endPrecision: "year",
+    dateNote: "Tracey himself gives two different starting dates. In African Music volume 3 number 4 he writes \"In the years 1932-1933 I undertook the first investigation\", while Andrew Tracey says \"his first research between 1929 and 1932\". A footnote dates the report itself to 1933, and parts of it appeared in print only in 1965 and 1969.",
+    from: [{"id":"mbira-dza-vadzimu","how":"records the playing of"},{"id":"njari-mbira","how":"traced the spread of"}],
+    to: [],
+    influence: [],
+    peak: 1933,
+    note: "A young man with a small grant wrote the first survey of Shona music. Hugh Tracey first heard an njari at a farm in Gutu in about 1921, and later got a moderate grant from the Carnegie Corporation to go and find out more. He measured the tuning of mbira keys, drew the keyboards, and asked every player where his instrument had come from, then drew the answers as arrows on a map. He worked for a time on a notation for mbira, but never managed to play one well himself. The report was not published at the time. His son writes that the director of education was believed to have secretly suppressed it.",
+    soWhat: "Tracey wrote that his conclusions were considered entirely novel in 1933, and were rejected out of hand by most of his contemporaries. The work then sat unpublished for decades.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "jege-tapera",
+    name: "Jege A. Tapera, the man who fetched the karimba",
+    also: ["Jege Tapera", "Jeje Tapera"],
+    region: "africa",
+    where: "Born in the Mangwendi reserve east of Harare, later a factory worker in Bulawayo, Zimbabwe",
+    kind: "person",
+    start: 1905,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Andrew Tracey writes that Tapera \"was born in about 1905 in the Mangwendi reserve\", so the birth year is only approximate. None of these articles gives a date of death, so the end is left open rather than invented.",
+    from: [{"id":"kalimba-eight-note","how":"carried a Tete version of"}],
+    to: [],
+    influence: [],
+    peak: 1961,
+    note: "Tapera called himself a muridzi wembira, a player of mbira. As a young man of about twenty five he travelled some two hundred miles from home down to Tete on the Zambezi. There he heard the small instrument the Sena and Nyungwe people call chisansi, and bought one. He was given the proper charms for playing it, learned two local tunes, and brought the whole lot home. He worked in Harare, then moved to Bulawayo after his wife died in 1949. Andrew Tracey met him there, learned his instrument from him, and wrote his music down.",
+    soWhat: "Tapera's instrument became the model for the mbira later taught in Zimbabwe's schools. Dumisani Maraire learned karimba from him at Kwanongoma, then took it to America.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "kwanongoma-mbira",
+    name: "The Kwanongoma mbira, built for the classroom",
+    also: ["nyunga nyunga", "15-key karimba", "Kwanongoma karimba"],
+    region: "africa",
+    where: "Kwanongoma College of Music in Bulawayo, in southwestern Zimbabwe",
+    kind: "craft",
+    start: 1961,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "The college's own account says Kwanongoma, the Place of Music, \"was opened in 1961 for the purpose of training African musicians\", which is firm. Jocelyn Moon dates the instrument itself only to \"the 1960s\", so the year here is the opening of the college, not a documented day for the instrument.",
+    from: [{"id":"jege-tapera","how":"was built from the thirteen key instrument of"},{"id":"kalimba-eight-note","how":"descends by note layout from"}],
+    to: [],
+    influence: [{"id":"hugh-tracey-rhodesia-survey","how":"was made at a college helped into being by"}],
+    peak: 1961,
+    note: "A teaching college took one man's instrument and made it a school instrument. Kwanongoma opened in Bulawayo in 1961 to train African music teachers, with Hugh and Andrew Tracey among those who helped set it up. Tapera's thirteen key karimba from Tete became the model. He and Andrew Tracey added two keys to it, the tuning was nudged, and a sturdy wooden box replaced the gourd so it would survive a classroom. It was sold as modern and secular, with no spirit work attached. Jocelyn Moon argues that this story stuck, and that players of the older, bigger karimba were written out of it.",
+    soWhat: null,
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "andrew-tracey-mbira-system",
+    name: "Andrew Tracey's system of the mbira",
+    also: ["The Original African Mbira?", "The System of the Mbira", "Predicted Mbira Found"],
+    region: "africa",
+    where: "Zimbabwe, Mozambique and the archive at Rhodes University in Grahamstown, South Africa",
+    kind: "writing",
+    start: 1959,
+    end: 2021,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Tracey writes that he \"started to work in Zimbabwe in 1959\", and that he met Jege Tapera in Bulawayo that same year. The closing year is the 2021 publication, in volume 11 number 3 of this journal, of fieldwork he did among the Ndau in 1972, so the end is the edge of a body of work rather than one event.",
+    from: [{"id":"hugh-tracey-rhodesia-survey","how":"carried on the work of"},{"id":"jege-tapera","how":"draws on the playing of"}],
+    to: [],
+    influence: [{"id":"kalimba-eight-note","how":"argued for the priority of"}],
+    peak: 1972,
+    note: "The son kept going where the father stopped. Hugh Tracey worked on a notation for mbira, but never managed to play one well himself. Andrew did, and that is how he found the pattern. Comparing keyboards, he argued that one eight key plan sits underneath them all. In 1972 he even predicted an instrument nobody had seen, something halfway between two living types. Twenty one years later, going through museum drawers in Pretoria, he opened a case labelled Venda with a question mark, donated by a Mrs C. Garton in 1924, and there it was, still nearly in tune.",
+    soWhat: "Tracey wrote that if the evidence of these tuning plans is accepted, it may throw light on early relations between the peoples of this large part of Africa. He put it as an if.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "mbira-dza-vandau",
+    name: "Mbira dzavaNdau, the mbira that nearly went quiet",
+    also: ["Ndau mbira", "mbila"],
+    region: "africa",
+    where: "Ndau country around the Save River, in southeastern Zimbabwe and central Mozambique",
+    kind: "tradition",
+    start: 1895,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Andrew Tracey dates the making of the Ndau as a people, not the instrument, to the long Shangaan wars that began in the early nineteenth century and ended when \"the joint Shangaan forces finally succumbed to the Portuguese army at the battle of Magul in 1895\". He gives no origin date for the mbira itself, so this is the people's date standing in for it.",
+    from: [{"id":"kalimba-eight-note","how":"is traced back by its note layout to"}],
+    to: [],
+    influence: [{"id":"mbira-dza-vadzimu","how":"shares the split between the hands with"}],
+    peak: 1972,
+    note: "Every Ndau mbira song has its own face. Shona mbira music has done far better in the wider world, and one Ndau player had a blunt answer to that. He said all their songs sound the same. Andrew Tracey half agreed, adding that any beginner in the Shona style knows the feeling. The Ndau themselves were made by war. Zulu regiments pushed into Mozambique in the early 1800s, took in the men and married the women, and the fighting only ended in 1895. Those who got home to the Save River became known as Ndau. In 1972 Andrew Tracey and his friend Bonisa Sithole collected nearly a hundred of their mbira songs. Sithole was killed in Soweto in 1976.",
+    soWhat: "Perman counts hundreds of recordings of the ancestors' mbira and only two commercial ones of this. He asks whether the scholars who chose what to study helped make that gap.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://doi.org/10.21504/amj.v12i1.2428"
+  },
+  {
+    id: "kamba-simango-hampton",
+    name: "Columbus Kamba Simango and his mbira in Virginia",
+    also: ["C. Kamba Simango"],
+    region: "americas",
+    where: "The Hampton Institute in Virginia, and later Columbia University in New York",
+    kind: "person",
+    start: 1890,
+    end: 1966,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "Tony Perman gives flat years: \"Simango was born in 1890 near the mouth of the Save River\", he and his mbira \"arrived at the Hampton Institute in Virginia\" in 1914, and he stayed in Ghana \"for thirty years until his death in 1966\". No hedging words are attached to any of these.",
+    from: [{"id":"mbira-dza-vandau","how":"carried abroad an example of"}],
+    to: [],
+    influence: [],
+    peak: 1914,
+    note: "In 1914 a young Ndau man stepped off a boat in Virginia carrying his mbira. American missionaries had brought Columbus Kamba Simango from Mozambique by way of a mission school in the Zimbabwean highlands. He helped Natalie Curtis write a book of African songs, then studied under Franz Boas in New York. He taught his own language to pay his fees. He acted on Broadway beside Paul Robeson, and spoke at a Pan-African Congress in 1923. Nobody in America was ready to care that he was an mbira player. He died in Ghana in 1966, and Perman calls him now a historical footnote.",
+    soWhat: "He was the first mbira player in North America. Curtis recorded his songs but seemingly never his mbira, so the first mbira in America left no sound behind.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "maraire-karimba-seattle",
+    name: "Dumisani Maraire's karimba in Seattle",
+    also: ["Abraham Dumisani Maraire", "Zimbabwean marimba in the Pacific Northwest"],
+    region: "americas",
+    where: "The University of Washington in Seattle, on the northwest coast of the United States",
+    kind: "network",
+    start: 1968,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Tony Perman writes flatly that \"In 1968, a young man from Zimbabwe named Abraham Dumisani Maraire and his karimba arrived at the University of Washington\". Austin Richey adds that Maraire was taught at Kwanongoma \"between 1966 and 1967\". The end is left open because the teaching line continues.",
+    from: [{"id":"kwanongoma-mbira","how":"brought to America the"},{"id":"jege-tapera","how":"began with karimba lessons from"}],
+    to: [],
+    influence: [],
+    peak: 1968,
+    note: "Fifty four years after Simango, a second mbira arrived in America and this time the room was ready. Robert Kauffman, a missionary turned scholar, brought Dumisani Maraire over in 1968 to teach karimba and marimba, without ever having heard him play. Maraire taught countless musicians in the Pacific Northwest to play marimba. Two of his students, Claire Jones and Erica Azim, became widely respected performers and advocates for this music. A concert of his introduced Paul Berliner to this music. His son Tendai grew up inside it and in 2012 put out a hip hop mixtape called Pungwe under the name Chimurenga Renaissance.",
+    soWhat: "The mbira dza vadzimu is now taught in American colleges and sold to players around the world. Perman traces that back to this arrival, by a man who never played it.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "azim-mbira-ear-training",
+    name: "Erica Azim's mbira ear training",
+    also: ["teaching Americans to play mbira like Zimbabweans", "MBIRA"],
+    region: "americas",
+    where: "California, and the mbira lessons she later took in rural Zimbabwe",
+    kind: "school",
+    start: 1970,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Azim writes \"I began studying Shona karimba, marimba, singing and dance with Dumisani Maraire in 1970, when I was a 16-year old ethnomusicology student\", and that she travelled to Zimbabwe to study mbira in 1974-1975. She also calls the Shona mbira tradition \"1,000-year old\", which is her own phrasing and not a documented date, so it is not used here.",
+    from: [{"id":"maraire-karimba-seattle","how":"grew out of lessons taken from"},{"id":"mbira-dza-vadzimu","how":"teaches the repertoire of"}],
+    to: [],
+    influence: [],
+    peak: 1974,
+    note: "Azim found that Americans could play the notes and still not hear the music. She learned from Maraire at sixteen, taught herself from scratchy records, then went to Zimbabwe in 1974 and studied with players including Beauler Dyoko and Ephat Mujuru. Western students, she noticed, hear a tune as a line with a start and an end. Mbira music is a circle where no note is the beginning. So she set them exercises. Pick a new starting note each week. Sing one thread while your fingers play all of them. Taste the soup before you add seasoning.",
+    soWhat: "Her workshop exercises grew into a way of singing the mbira that she had never heard in Zimbabwe. One Zimbabwean musician called it both completely new and completely traditional.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "mapfumo-mbira-guitar",
+    name: "Mbira played on an electric guitar",
+    also: ["chimurenga music", "Ngoma Yarira", "the Blacks Unlimited"],
+    region: "africa",
+    where: "The Mhangura copper mine, well out of town in the bush, and the townships of Harare, Zimbabwe",
+    kind: "music",
+    start: 1972,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Banning Eyre, working from a 2001 interview with the guitarist Joshua Dube, writes that the band debuted \"Ngoma Yarira\" for the miners \"that very night, late in 1972 or early 1973\". The source will not choose between the two years, so neither does this entry. The Blacks Unlimited are dated firmly to 1978.",
+    from: [{"id":"mbira-dza-vadzimu","how":"took its tunes from"}],
+    to: [],
+    influence: [{"id":"hugh-tracey-rhodesia-survey","how":"plays music of the kind written down in"}],
+    peak: 1984,
+    note: "A guitarist worked out how to make six strings sound like thumbs on metal keys. Joshua Dube was playing an mbira tune on guitar when Thomas Mapfumo said he could sing it. The band tried it at the Mhangura copper mine one night, late in 1972 or early 1973, and the miners went wild. Rhodesian schools and churches had taught people that this music was backward. Mapfumo put it on the radio instead, with words that leaned quietly towards the fighters in the bush. In 1984 he began experimenting with real mbiras in the band, and the breakthrough came a few years later. The guitars stayed, because mbira and guitar were now married.",
+    soWhat: "A bloom of bands followed his lead in the early 1990s, playing mbira with guitars in beer halls. Eyre says they flourished creatively but never made mbira pop a viable genre.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "caribbean-marimbula",
+    name: "The marimbula, an mbira the size of a suitcase",
+    also: ["marimbula", "marimb'la", "marimbola", "malimba"],
+    region: "americas",
+    where: "Puerto Rico, Cuba, Haiti, the Dominican Republic and Curacao",
+    kind: "craft",
+    start: 1846,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Donald Thompson gives no date at all for the large Caribbean marimbula. He writes that \"the earliest descriptions of New World mbiras appear to date from the mid-nineteenth century\", which is a hedge, and his firmest single date is Thomas Ewbank's 1846 visit to Rio de Janeiro in Brazil, where he saw slaves playing small hand-held mbiras. Thompson keeps those small instruments apart from the large Caribbean form, so 1846 is a Brazilian sighting of a different and smaller thing, not a beginning for this one.",
+    from: [{"id":"kalimba-eight-note","how":"keeps the bass in the middle, like"}],
+    to: [],
+    influence: [{"id":"mbira-dza-vadzimu","how":"no longer carries the ritual use attached to"}],
+    peak: 1846,
+    note: "Somewhere in the Caribbean the mbira grew to the size of a small suitcase and sank to the bottom of the band. The keys moved from the top to the front and are plucked with fingers, not thumbs. The player sits on the box and leans down. The best keys are cut from the springs of broken wind-up record players, or clock springs, or rum cask hoops. It plays bass lines for merengue and plena, and its left hand drums on the wood. One maker in Puerto Rico summed it up: what you need is a low note, a higher note, and one not so high, and the rest is rhythm.",
+    soWhat: "A string bass costs money and is hard to carry. Thompson calls this the poor man's bass fiddle, so a neighbourhood band in a mountain town could have a bass.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  }
+];
+
+/*
+ * Thread: "Instruments that speak".
+ *
+ * Across Africa many languages are tonal, which means the pitch of a syllable
+ * carries meaning. An instrument that can make two or three pitches can copy
+ * those tones, so drums, gongs, flutes, horns and xylophones can carry actual
+ * words. Beside those instruments sit the people whose whole job is words:
+ * praise poets, griots, bards and, later, rappers.
+ *
+ * Every date below comes from the text of a source article in the journal
+ * African Music. Many of these practices have no origin date at all, because
+ * nobody wrote them down until the twentieth century. Where that is so, the
+ * date given is the first written notice and the dateNote says so plainly.
+ *
+ * The peak field is not a measured high point. It marks the best documented
+ * moment in the source article, and where a source marks no such moment at
+ * all it simply repeats the start year.
+ */
+
+window.HOE_ENTITIES_SPEAKING = [
+  {
+    id: "pigafetta-kongo-talking-guitar-1591",
+    name: "Pigafetta's report of a guitar that spoke",
+    also: ["Duarte Lopez in Angola", "A report from the kingdom of Congo"],
+    region: "africa",
+    where: "west central Africa, in what is now Angola",
+    kind: "writing",
+    start: 1591,
+    end: 1591,
+    startPrecision: "year",
+    endPrecision: "year",
+    dateNote: "Carrington opens his article with the flat sentence \"Writing in 1591, Pigafetta relates the experience of a Portuguese explorer, Duarte Lopez\", and his reference list gives Pigafetta, A report from the kingdom of Congo, Rome, 1591. The same reference list shows the English wording quoted here comes from the London translation of 1881, not from the Italian of 1591.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1591,
+    note: "Here is one of the oldest dated European notices of African music in this collection. In 1591 a writer called Pigafetta printed in Rome what a Portuguese traveller, Duarte Lopez, had seen in what is now Angola. Lopez described a kind of guitar, then added that by merely touching the strings the players could signify their thoughts. Pigafetta called it very wonderful, and Carrington says Lopez was mystified by it. Nearly four hundred years later J.F. Carrington, a missionary and linguist in the Congo, was fooled by the same trick, and worked out why. The languages are tonal, so a string can carry a sentence.",
+    soWhat: "Europeans heard talking instruments and called them wonderful. Carrington says nobody even tentatively suggested the link between speech tone and musical signalling until the end of the nineteenth century, three hundred years later.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "zulu-izibongo-four-notes",
+    name: "Zulu izibongo, praises on four notes",
+    also: ["izibongo", "Zulu praise poetry"],
+    region: "africa",
+    where: "KwaZulu-Natal, in the south east of South Africa",
+    kind: "tradition",
+    start: 1927,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "The praises of the Zulu kings are far older than any date in Rycroft's article. The earliest date he gives is in his note 4: praises spoken by James Stuart \"were recorded in 1927\" on Zonophone discs. He also notes that D.M. Beach first described the pitch lowering effect of voiced consonants \"in 1924\". Rycroft hedges the four notes themselves: they \"appear to predominate\" and \"might be said\" to serve as a basic tonal structure. The practice continues, so the end is left open.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1962,
+    note: "A Zulu praise poem is called an izibongo. The reciter does not sing and does not quite speak. David Rycroft studied recordings and found that the voice seems to settle on four pitches, like four notes of a scale, at least an octave above normal talking. Which note a syllable takes is decided by its tone, by its first consonant, and by whether the stanza is ending, so the words appear to rule the tune completely. The oldest recordings he could cite were made in 1927, of praises of Shaka and other kings spoken by James Stuart. The practice is much older than that. Nobody wrote a date on it.",
+    soWhat: "Rycroft says the evidence so far seems to suggest that this four note, quasi musical style is practised only by the Zulu in this area. Other peoples nearby deviate less from normal speech when reciting praises.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "somali-belwo-metres",
+    name: "The belwo, a new Somali metre",
+    also: ["belwo", "Somali poetry"],
+    region: "africa",
+    where: "towns and grazing lands of Somalia, in the Horn of Africa",
+    kind: "tradition",
+    start: 1940,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Fiacha O'Dubhda's article dates the quarrel, not the form: it quotes poetic \"tirades against the emergence of the new belwo metres in the 1940s\". Only the decade is given, so the start marks that decade and nothing finer. Nothing in the article says the belwo ever stopped, so the end is left open rather than closed at 1949.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1940,
+    note: "Somalia has been called a nation of bards. Every Somali poem carries a melody as well as words, and the metre, which is the pattern of long and short beats, is tied tight to that melody. In the 1940s a new metre appeared, called belwo. Poets attacked it in verse, saying the evil belwo songs brought corruption and that God was displeased. The quarrel was often tied to town life loosening pastoralist ways, the ways of herding families. The article gives only the decade, and does not say who the attacking poets were. It also notes that Somali had no official spelling until the 1970s, so this was still an entirely spoken art.",
+    soWhat: null,
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "adzogbo-drum-language",
+    name: "Adzogbo, a war dance with a talking master drum",
+    also: ["Adzogbo"],
+    region: "africa",
+    where: "southern Benin, Togo and the eastern corner of Ghana",
+    kind: "tradition",
+    start: 1900,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Locke and Agbeli give Adzogbo no origin date at all, only an ending: \"With the pacification of West Africa by the end of the 19th century the dance lost this esoteric function\". The 1900 here is a round stand in for the end of that century, which is the one dated moment in the article, and the dance is certainly older. It is still danced, so the end is left open.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1900,
+    note: "In Adzogbo every sequence of dance steps is first spoken or sung, then played almost exactly by the master drum. The drum says the words. The dance began among Fo speakers of the old kingdom of Dahomey. The story told is that boys were shut away in the forest and trained in the lore of the war gods. They then danced before the warriors, and leaders read the coming battle in their movements. The article reports all that only as what is said, and gives no date for it. It says only that by the end of the nineteenth century the dance had lost its secret purpose. Today it is danced for pleasure by Ewe and Fo people.",
+    soWhat: "Because every dance text is spoken aloud before the drum plays it, Locke and Agbeli could check drum against words. They found the speech tone contour mirrored in the strokes, though musical needs sometimes suspend it.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "yalemba-named-clan-gongs",
+    name: "Named clan gongs of the Yalemba area",
+    also: ["talking gongs", "slit gongs of the Upper Congo"],
+    region: "africa",
+    where: "Yalemba, on the Congo river near the mouth of the Aruwimi",
+    kind: "craft",
+    start: 1935,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Carrington's survey of forty seven gong names carries no date for the practice itself. The earliest dates printed in it are its own references: Hulstaert on the instruments of the Equateur, Brussels 1935, and Carrington's comparative study of central African gong languages, Brussels 1949. The earlier of the two, 1935, is the start year here. The Aruwimi detail in the place line comes from Carrington's other article in this collection, not from the gong names article.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1935,
+    note: "A Congo talking gong is a log hollowed out through a narrow slit. One side of the slit is cut thinner, so one lip gives a high note and the other a low one. Beaters call the low lip the voice of the male and the high lip the voice of the female. With two notes a beater can lay out the tones of a sentence. Usually each village group keeps one big gong, the voice of the clan, and gives it a name. Most names boast. One says the empty gourd cannot be made to sink in the water. Clans that have dwindled name their gongs with laments instead.",
+    soWhat: "Carrington reports that the names are not much used in broadcasting and not of great importance there. He could rarely get a gong's correct name from anyone except its owner.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "umaskandi-izibongo",
+    name: "Umaskandi, praises with a guitar",
+    also: ["maskanda", "umaskande", "Zulu popular praises"],
+    region: "africa",
+    where: "KwaZulu-Natal and the mine hostels of Johannesburg, South Africa",
+    kind: "music",
+    start: 1950,
+    end: null,
+    startPrecision: "range",
+    endPrecision: "range",
+    dateNote: "Pooley writes that \"Since the mid-twentieth century this combination of Zulu style and idiom has come to define the genre\", and that umaskandi grew out of labour migrancy. Only mid century is given, so 1950 is a round marker for a decade, not a founding year.",
+    from: [{ "id": "zulu-izibongo-four-notes", "how": "grew out of the praise recitation of" }],
+    to: [],
+    influence: [],
+    peak: 1950,
+    note: "Umaskandi is Zulu guitar music with praises shouted over it. The praises come fast, packed with sharp comment and with words only insiders catch. The music grew from migrant labour. Men left home for mines and city jobs and slept in all male hostels. A player who arrived a stranger had to say who he was: his river, his hill, his district, his chief. So the old praise form took a new job, introducing a man to a room of strangers. Players borrowed the language of stick fighting too, calling the song you hold back your hidden best shot. Thomas Pooley recorded players in KwaZulu-Natal between 2012 and 2015.",
+    soWhat: "Pooley says umaskandi moved from solitary strolling musicians to a guitar, drum and bass style on radio, cassette and compact disc. The old praises stayed inside it and still carry that heritage.",
+    confidence: "approximate",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "nigeria-rock-gongs-birnin-kudu",
+    name: "The rock gongs of Birnin Kudu",
+    also: ["ringing rocks", "kwangalang", "kuge"],
+    region: "africa",
+    where: "granite hills around Birnin Kudu and Jos, in northern Nigeria",
+    kind: "craft",
+    start: 1955,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Bernard Fagg writes that \"The first recorded discovery of ringing rocks used for the production of musical notes was made at Birnin Kudu in Kano Emirate in June, 1955\". That date is for the discovery. He says it is still premature to speculate on their origin, so the rocks themselves are undated.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1955,
+    note: "Some boulders ring like metal when you hit them. In June 1955 Bernard Fagg found such rocks at Birnin Kudu in northern Nigeria, clustered within a hundred feet of painted caves, their old hammer marks worn smooth and shiny. He borrowed tuning forks and, with the two best drummers in town, identified thirteen notes, seven of them on one rock. Five local drummers then beat out all their drum parts on the stones, even copying the hourglass shaped kalangu, the talking drum. Fagg found more rock gongs still in use at Bokkos, Daffo and Mbar. He would not guess their age. They may be among the oldest instruments of all.",
+    soWhat: "Fagg writes that rock gongs have been found in hilly country wherever a determined effort has been made to locate them. He was surprised they had escaped serious notice for so long.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "yoruba-dundun-oriki-drumming",
+    name: "Dundun drums reciting oriki",
+    also: ["dundun", "Iya-Ilu", "bata", "oye flute"],
+    region: "africa",
+    where: "Yoruba towns of western Nigeria, such as Ikerre",
+    kind: "tradition",
+    start: 1955,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Ulli Beier gives no date for the drums or the poetry. The one date in his article is a warning: \"In January, 1955, all children aged six will be sent to school compulsorily; and the talking drum is not on the new curriculum.\" So 1955 is the written anchor, and the practice is far older.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1955,
+    note: "A dundun drum is shaped like an hourglass. Leather cords run between its two skins, and the drummer squeezes them with his left hand to slide the pitch up and down. Yoruba has tones, and many words differ only in tone, so the drum can speak whole sentences, glides included. It is not a code like Morse. The most important dundun is called Iya-Ilu, mother of the drums. Its real work is playing oriki, old picture poems about kings and gods: he draws red palm oil from the necks of men. Ulli Beier warned that from January 1955 school would take the young away, and that the drum was not on the timetable.",
+    soWhat: "Beier found it very hard to get orikis translated. Few educated Yoruba could still understand the drum, and younger ones found the ancient language beyond them, having learned Shakespeare at school instead.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "senufo-balafon-speech",
+    name: "Senufo balafons that hold a conversation",
+    also: ["jegele", "talking balafons", "Senufo xylophone"],
+    region: "africa",
+    where: "the Korhogo area of northern Cote d'Ivoire, called balafon country",
+    kind: "music",
+    start: 1982,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Zemp names Oumar Coulibaly, writing in 1982, and Till Forster, writing in 1987, as \"the first writers to have drawn attention to the connections between balafon music and language\". The playing is older and undated. Zemp's own fieldwork with Sikaman Soro ran from December 1998 to February 1999 and in October 1999. Zemp is arguing against Philippe Ciompi, who reached a negative conclusion about the link, and he grants that drum languages also differ from linguistic tone.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 1982,
+    note: "A balafon is a wooden xylophone with gourds hung under the keys to make the notes boom. The word itself comes from Malinke bala fo, meaning make the xylophone talk, and French travellers were already printing it by the end of the seventeenth century. Among the Senufo, playing the instrument is called having a conversation. Their language carries three tones, so the keys can to some extent follow the pitches of a sentence, and players call their tunes balafon songs. Oumar Coulibaly wrote in 1982 that a piece of jegele music is above all a speech put onto the instrument, with the words found first and the music fitted after.",
+    soWhat: "Philippe Ciompi concluded these tunes are only instrumental versions of songs that listeners already know, not a language. Zemp answers each of his four arguments and holds that the balafon really does carry words.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "xhosa-iimbongi-hip-hop",
+    name: "Eastern Cape rappers as iimbongi",
+    also: ["imbongi", "iimbongi", "Eastern Cape hip-hop"],
+    region: "africa",
+    where: "Port Elizabeth and Grahamstown, in the Eastern Cape of South Africa",
+    kind: "culture",
+    start: 1987,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "Lee Watkins writes: \"Hip-hop in Port Elizabeth started in 1987, after the release of American hip-hop and break-dancing films such as Breakin' (1984) and Electric Boogaloo (1984)\". The imbongi tradition the rappers are compared with has no date in the article. Watkins does not discuss Zulu izibongo or umaskandi, so no link is recorded to either.",
+    from: [],
+    to: [],
+    influence: [
+      { "id": "diasporic-jeliya-new-york", "how": "are likened by Watkins to the griots behind" }
+    ],
+    peak: 2000,
+    note: "An imbongi is a Xhosa praise poet. He praises, but he also scolds, telling the powerful what is wrong, and he holds the society's knowledge. Lee Watkins argues that the rappers of the Eastern Cape do that same job now. Hip-hop reached Port Elizabeth in 1987, carried by American break-dancing films, and spread township to township on copied cassettes because few had access to the music. Crews formed, then a hip-hop society in 1997 that became the Afrikan Hip-hop Nation in 2000. The rappers praise and insult each other, attack poor government, and perform poetry in the imbongi style. Watkins surveyed the scene in 2007 and 2008.",
+    soWhat: "Watkins reports a cultural precedent for rap in Xhosa orality, where iimbongi recite epic poems with no written text. One rapper told him that rapping in his parents' language shows black pride.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "diasporic-jeliya-new-york",
+    name: "Griot music as a trade in New York",
+    also: ["jeliya", "Badenya", "jeliw", "Mande music in New York"],
+    region: "americas",
+    where: "lower Manhattan, Greenwich Village and Park Slope in New York City",
+    kind: "network",
+    start: 1997,
+    end: null,
+    startPrecision: "year",
+    endPrecision: "range",
+    dateNote: "David Racanelli writes: \"Between 1997 and 2000, Van Buren organized a series of annual concerts, which marked the culmination of a collaborative project (Badenya) between griots, other members of the Mande community, and the CTMD.\" The repertoire is much older: he dates \"Tiramagan fasa\" to the thirteenth century, and says a tune in the current repertoire was \"most likely recycled\" from it. The peak marks the Badenya CD of 2002.",
+    from: [],
+    to: [],
+    influence: [],
+    peak: 2002,
+    note: "In Mali, Guinea and Senegal a jeli, often called a griot, is born into the job of words. Jeliya is the art of praise singing, and the kora harp and balafon players behind the singer come second to the voice. In New York the balance tipped. Griots there play more and sing less, so that musicians and listeners who are not Mande can join in. Tom Van Buren ran yearly concerts from 1997 to 2000 and recorded the Badenya CD in 2002. Bands shared players and mixed in jazz, klezmer and even a mock Bach piece. One tune they play probably comes from Tiramagan fasa, which the article dates to the thirteenth century.",
+    soWhat: "Racanelli says the griots put more weight on instrumental playing to make jeliya reachable for musicians and audiences who are not Mande. In New York it became a trade that griots and non griots both gain from.",
+    confidence: "firm",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  },
+  {
+    id: "dundun-street-language-lagos",
+    name: "Street talk inside dundun drum language",
+    also: ["ohun igboro", "street language", "a jump"],
+    region: "africa",
+    where: "street corners and open spaces in Lagos and other Yoruba cities",
+    kind: "music",
+    start: 2019,
+    end: null,
+    startPrecision: "contested",
+    endPrecision: "range",
+    dateNote: "Olupemi Oludare's evidence is dated by his interviews, held on 25 and 26 January 2019 with five musicians, and the article appeared in 2021 in volume 11 number 3 of the journal. He gives no date for when the borrowing began, so the mixing is older than the record of it.",
+    from: [{ "id": "yoruba-dundun-oriki-drumming", "how": "grew out of the drum language of" }],
+    to: [],
+    influence: [],
+    peak: 2019,
+    note: "Dundun drummers belong to the ayan families, who inherit the craft. Their drums speak Yoruba by copying its three tones, low, middle and high, and their usual material is proverbs, poetry and praise chants. Olupemi Oludare shows the drums taking on street talk as well, called ohun igboro: slang, slurs, coined words, teasing and political slogans. Amateur players who often were not hired by patrons made their own events on any free patch of street, called a jump. The trained drummers joined them for the work and the fun, and carried the street words into their drumming, while street players took up drum language to sound properly Yoruba.",
+    soWhat: "Oludare's informants told him that the more street language the drummers put in, the more accolades and invitations they got. One said a drummer who could do it received more patronage and rose within his ensemble.",
+    confidence: "contested",
+    wikidata: null,
+    source: "https://journal.ru.ac.za/index.php/africanmusic/issue/archive"
+  }
+];
+
+/* ---------------------------------------------------------------------------
+ * Every entity from every thread, in one list, with the thread it came from.
+ * A ring shows an entity when the entity's anchor year falls inside that ring,
+ * so each entity has exactly one home rather than smearing across centuries.
+ * --------------------------------------------------------------------------- */
+window.HOE_ENTITIES = (function () {
+  var out = [], k, v, i;
+  for (k in window) {
+    if (k.indexOf('HOE_ENTITIES_') !== 0) continue;
+    v = window[k];
+    if (!v || !v.length) continue;
+    for (i = 0; i < v.length; i++) {
+      v[i]._thread = k.replace('HOE_ENTITIES_', '').toLowerCase().replace(/_/g, ' ');
+      out.push(v[i]);
+    }
+  }
+  return out;
+})();
+
 (function (root) {
   'use strict';
 
@@ -4298,12 +6002,14 @@ window.HOE_FRAMES = {
 
   /* ---------- subdivision ---------- */
 
+  /* The ladder used to run down to one second. Nothing is written at that scale,
+     so the rings went on subdividing into hundreds of identical bands, every one
+     labelled with the same year, and scrolling either way just made them smaller.
+     One year is the finest thing this record says anything about, so that is
+     where the ladder now stops. */
   var LADDER = [5e9, 2e9, 1e9, 5e8, 2e8, 1e8, 5e7, 2e7, 1e7, 5e6, 2e6, 1e6,
     5e5, 2e5, 1e5, 5e4, 2e4, 1e4, 5e3, 2e3, 1e3,
-    500, 200, 100, 50, 20, 10, 5, 2, 1,
-    0.5, 0.25, 1 / 12, 1 / 26, 1 / 52, 1 / 365.2425,
-    1 / (365.2425 * 4), 1 / (365.2425 * 24), 1 / (365.2425 * 144),
-    1 / (365.2425 * 1440), 1 / (365.2425 * 14400), 1 / (365.2425 * 86400)];
+    500, 200, 100, 50, 20, 10, 5, 2, 1];
 
   var FINEST = LADDER[LADDER.length - 1];
 
@@ -4431,6 +6137,24 @@ window.HOE_FRAMES = {
     return n.a + Math.max(0, Math.min(1, f)) * (n.b - n.a);
   }
 
+  /* How wide, in the zoom coordinate, is the smallest ring that exists at this
+     point in the record. The camera uses it so that zooming in stops once the
+     finest written ring fills the frame, rather than carrying on into nothing. */
+  function finestWidthAt(x) {
+    var n = ROOT, guard = 0;
+    while (guard++ < 400) {
+      var ch = kids(n);
+      if (!ch) break;
+      var hit = null;
+      for (var i = 0; i < ch.length; i++) {
+        if (x >= ch[i].x0 && x <= ch[i].x1) { hit = ch[i]; break; }
+      }
+      if (!hit) break;
+      n = hit;
+    }
+    return Math.max(1e-12, n.x1 - n.x0);
+  }
+
   function yearToX(y) {
     var n = ROOT, guard = 0;
     y = Math.max(ROOT.a, Math.min(ROOT.b, y));
@@ -4499,6 +6223,52 @@ window.HOE_FRAMES = {
     };
   }
 
+  /* ---------- entities: the dated entries that live inside a ring ---------- */
+
+  /* A kind maps to one topic wedge. Places mode matches on region instead,
+     which needs no map. Anything not listed here shows only in Places. */
+  var KIND_TOPIC = {
+    music: 'arts', writing: 'arts', craft: 'knowledge', school: 'knowledge',
+    tradition: 'everyday', culture: 'everyday', network: 'links', person: 'power'
+  };
+
+  /* The year an entity is pinned to. The spec calls peak the year a source
+     actually fixes something to, so that is its home on the wheel. */
+  function anchorYear(e) {
+    var y = (typeof e.peak === 'number') ? e.peak : e.start;
+    return (typeof y === 'number') ? y : null;
+  }
+
+  function entitiesIn(n, mode, key) {
+    var list = root.HOE_ENTITIES;
+    if (!list || !list.length) return [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i], y = anchorYear(e);
+      if (y === null) continue;
+      if (y < n.a || y >= n.b) continue;
+      if (mode === 'topics') { if (KIND_TOPIC[e.kind] !== key) continue; }
+      else if (e.region !== key) continue;
+      out.push(e);
+    }
+    out.sort(function (a, b) { return anchorYear(a) - anchorYear(b); });
+    return out;
+  }
+
+  /* How many dated entries sit in this ring across every wedge. Used for the
+     scope line, so we can say plainly whether these years have anything of
+     their own or whether the panel is showing the whole era. */
+  function entityCount(n) {
+    var list = root.HOE_ENTITIES;
+    if (!list || !list.length) return 0;
+    var c = 0;
+    for (var i = 0; i < list.length; i++) {
+      var y = anchorYear(list[i]);
+      if (y !== null && y >= n.a && y < n.b) c++;
+    }
+    return c;
+  }
+
   function overview(n, level) {
     var w = deepFor(n);
     var from = w || n.era;
@@ -4554,6 +6324,10 @@ window.HOE_FRAMES = {
     yearToX: yearToX,
     fmtYear: fmtYear,
     fmtRange: fmtRange,
+    finestWidthAt: finestWidthAt,
+    entitiesIn: entitiesIn,
+    entityCount: entityCount,
+    anchorYear: anchorYear,
     fmtShort: fmtShort,
     group: group,
     deepFor: deepFor,
@@ -4664,6 +6438,12 @@ window.HOE_FRAMES = {
   function clampCam(t) {
     if (t.s < S_MIN) t.s = S_MIN;
     if (t.s > S_MAX) t.s = S_MAX;
+    /* Stop zooming in once the finest ring that exists here already fills a good
+       part of the frame. Past that point there is nothing further to divide, and
+       carrying on just stretched one year across the whole screen. */
+    var fw = H.finestWidthAt(Math.max(0, Math.min(H.nowX(), t.c)));
+    var sCap = -Math.log(fw / 0.34) / Math.LN2;
+    if (isFinite(sCap) && t.s > sCap) t.s = Math.max(S_MIN, sCap);
     var sp = spanOf(t.s);
     var tF = Math.max(0.05, Math.min(0.95, tFromR(FOCUS)));
     var off = (tF - 0.5) * sp;
@@ -4730,6 +6510,63 @@ window.HOE_FRAMES = {
     gc.putImageData(im, 0, 0);
     grainPat = ctx.createPattern(g, 'repeat');
   })();
+
+  /* ---------- where a curved label can actually sit ---------- */
+  /* A ring label used to be pinned to twelve o'clock. The moment a ring grew
+     taller than the window, twelve o'clock sat above the top edge and the label
+     was dropped, so on a wide short screen the record looked as though it
+     stopped partway out even though the rings carried on to the corners. A ring
+     that tall still crosses the frame down both sides, so walk round from twelve
+     and take the first angle where the whole label is on screen and clear of the
+     furniture. Rings that fit at twelve stay at twelve, so nothing moves until
+     it has to. */
+  function chromeBoxes() {
+    var ids = ['readout', 'tools', 'bar', 'panel'], out = [], i, el, r;
+    for (i = 0; i < ids.length; i++) {
+      el = document.getElementById(ids[i]);
+      if (!el || el.hidden) continue;
+      r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      out.push(r);
+    }
+    return out;
+  }
+
+  function arcWidthOf(text, r, size) {
+    ctx.font = '500 ' + size.toFixed(1) + 'px ' + MONO;
+    return ctx.measureText(String(text)).width / Math.max(r, 1);
+  }
+
+  function labelAngle(r, arc, boxes) {
+    var pad = 14, half = arc / 2;
+    /* twelve o'clock is judged exactly as it always was, by the top edge alone,
+       so every label that used to sit there still sits there and the picture is
+       unchanged wherever it was already working */
+    if (cy - r >= 26) return -Math.PI / 2;
+    function clearOf(x, y) {
+      if (x < pad || x > W - pad || y < pad || y > Hh - pad) return false;
+      for (var b = 0; b < boxes.length; b++) {
+        var q = boxes[b];
+        if (x > q.left - 8 && x < q.right + 8 && y > q.top - 8 && y < q.bottom + 8) return false;
+      }
+      return true;
+    }
+    function fits(a) {
+      var k, t, x, y;
+      for (k = -2; k <= 2; k++) {
+        t = a + half * (k / 2);
+        x = cx + Math.cos(t) * r; y = cy + Math.sin(t) * r;
+        if (!clearOf(x, y)) return false;
+      }
+      return true;
+    }
+    var base = -Math.PI / 2, d;
+    for (d = 0.05; d <= Math.PI; d += 0.05) {
+      if (fits(base + d)) return base + d;
+      if (fits(base - d)) return base - d;
+    }
+    return null;
+  }
 
   /* ---------- curved label ---------- */
   function arcText(text, r, centre, size, colour) {
@@ -4910,6 +6747,8 @@ window.HOE_FRAMES = {
         size: Math.max(9, Math.min(13.5, thick * 0.44)),
         text: txt,
         colour: dw ? '#fffaf0' : 'rgba(255,255,255,.82)',
+        isEra: !!n.isEra,
+        deep: !!dw,
         pri: dw ? 0 : (n === focusN ? 1 : 2)
       };
     }
@@ -4985,19 +6824,35 @@ window.HOE_FRAMES = {
     }
     /* deep windows first, then the ring on the reading line, then outermost in */
     labels.sort(function (p, q) { return p.pri - q.pri; });
-    var taken = [];
+    var taken = [], boxes = chromeBoxes(), flung = 0;
     for (var li = 0; li < labels.length; li++) {
       var lb = labels[li];
-      if (cy - lb.r < 26) continue;
       /* keep clear of the ring of place names, which sits at a fixed radius */
       if (Math.abs(lb.r - minDim * 0.335) < 26) continue;
+      var lbArc = arcWidthOf(lb.text, lb.r, lb.size);
+      if (lbArc > TAU * 0.46) continue;
+      var lbA = labelAngle(lb.r, lbArc, boxes);
+      if (lbA === null) continue;
+      /* A label that has had to leave twelve o'clock is riding up the side of
+         the screen, where it is steep and costs more attention. Only the named
+         eras and the written windows earn that, and only a few of them, so the
+         tunnel is seen to carry on without the far rings turning into a thicket
+         of five year ticks. */
+      var away = Math.abs(lbA + Math.PI / 2) > 0.02;
+      if (away) {
+        if (!(lb.isEra || lb.deep)) continue;
+        if (flung >= 4) continue;
+      }
+      var gap = away ? 34 : 22;
       var clash = false;
       for (var q2 = 0; q2 < taken.length; q2++) {
-        if (Math.abs(taken[q2] - lb.r) < 22) { clash = true; break; }
+        if (Math.abs(taken[q2].r - lb.r) < gap &&
+            Math.abs(taken[q2].a - lbA) < (lbArc + taken[q2].arc) / 2 + 0.05) { clash = true; break; }
       }
       if (clash) continue;
-      taken.push(lb.r);
-      arcText(lb.text, lb.r, -Math.PI / 2, lb.size, lb.colour);
+      if (away) flung++;
+      taken.push({ r: lb.r, a: lbA, arc: lbArc });
+      arcText(lb.text, lb.r, lbA, lb.size, lb.colour);
     }
 
     /* the present moment, drawn as the outer rim of the whole object */
@@ -5006,7 +6861,9 @@ window.HOE_FRAMES = {
       ctx.strokeStyle = 'rgba(255,248,236,.30)';
       ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.arc(0, 0, rNow, 0, TAU); ctx.stroke();
-      arcText('now', rNow + 12, -Math.PI / 2, 11.5, 'rgba(255,248,236,.74)');
+      var nowArc = arcWidthOf('now', rNow + 12, 11.5);
+      var nowA = labelAngle(rNow + 12, nowArc, boxes);
+      if (nowA !== null) arcText('now', rNow + 12, nowA, 11.5, 'rgba(255,248,236,.74)');
     }
 
     /* reading line */
@@ -5067,10 +6924,7 @@ window.HOE_FRAMES = {
     else if (y >= 9e5) { v = y / 1e6; unit = 'million years'; }
     else if (y >= 900) { v = y / 1000; unit = 'thousand years'; }
     else if (y >= 1.5) { v = y; unit = 'years'; }
-    else if (y >= 0.07) { v = y * 12; unit = 'months'; }
-    else if (y >= 0.0024) { v = y * 365.2425; unit = 'days'; }
-    else if (y >= 0.0001) { v = y * 365.2425 * 24; unit = 'hours'; }
-    else { v = y * 365.2425 * 86400; unit = 'seconds'; }
+    else { return 'One year a ring. This is as close as the record goes'; }
     var num = v >= 10 ? Math.round(v) : Math.round(v * 10) / 10;
     return 'Each ring here is about ' + num + ' ' + unit + ' wide';
   }
@@ -5138,6 +6992,7 @@ window.HOE_FRAMES = {
   var pWedge = document.getElementById('pWedge');
   var pBody = document.getElementById('pBody');
   var pNarrow = document.getElementById('pNarrow');
+  var pScope = document.getElementById('pScope');
   var pSections = document.getElementById('pSections');
   var panelPinned = false;
   var TIE_LABEL = {
@@ -5219,7 +7074,76 @@ window.HOE_FRAMES = {
     pNarrow.hidden = !narrowMsg;
     pNarrow.textContent = narrowMsg;
 
+    /* Say plainly what the writing above actually covers. Before this, a ring
+       covering five years showed its whole era's essay with nothing to mark the
+       difference, so going deeper looked broken rather than unwritten. */
+    var mine = H.entitiesIn(n, mode, w.key);
+    var scope = '';
+    if (cellData && !cellData.deep) {
+      var eraName = n.era ? (n.era.label || n.era.short) : 'this era';
+      var span = H.fmtRange(n.era.a, n.era.b);
+      if (Math.abs((n.b - n.a) - (n.era.b - n.era.a)) > 0.5) {
+        scope = 'Above is the whole of ' + eraName + ', ' + span +
+          '. Nothing is written for these particular years yet.';
+        if (mine.length) {
+          scope += ' What follows does belong to them.';
+        }
+      }
+    }
+    pScope.hidden = !scope;
+    pScope.textContent = scope;
+
     pSections.textContent = '';
+
+    /* the dated entries that actually sit inside this ring */
+    if (mine.length) {
+      var se = section('In these years');
+      var ul = document.createElement('ul');
+      ul.className = 'ents';
+      var cap = Math.min(mine.length, 12);
+      for (var ei = 0; ei < cap; ei++) {
+        var en = mine[ei];
+        var li = document.createElement('li');
+        var hd2 = document.createElement('div');
+        hd2.className = 'ent-h';
+        var yr = document.createElement('span');
+        yr.className = 'ent-y';
+        yr.textContent = H.fmtYear ? H.fmtYear(H.anchorYear(en)) : String(H.anchorYear(en));
+        var nm = document.createElement('span');
+        nm.className = 'ent-n';
+        nm.textContent = en.name;
+        hd2.appendChild(yr); hd2.appendChild(nm);
+        li.appendChild(hd2);
+        if (en.where) {
+          var wh = document.createElement('div');
+          wh.className = 'ent-w';
+          wh.textContent = en.where;
+          li.appendChild(wh);
+        }
+        if (en.soWhat) {
+          var sw = document.createElement('p');
+          sw.className = 'ent-s';
+          sw.textContent = en.soWhat;
+          li.appendChild(sw);
+        }
+        if (en.confidence && en.confidence !== 'firm') {
+          var cf = document.createElement('p');
+          cf.className = 'ent-c';
+          cf.textContent = en.confidence === 'contested'
+            ? 'The date here is contested.'
+            : 'The date here is approximate.';
+          li.appendChild(cf);
+        }
+        ul.appendChild(li);
+      }
+      se.appendChild(ul);
+      if (mine.length > cap) {
+        var mo = document.createElement('p');
+        mo.className = 'ent-more';
+        mo.textContent = 'And ' + (mine.length - cap) + ' more in these years. Zoom in to split them up.';
+        se.appendChild(mo);
+      }
+    }
 
     /* threads: the Poppa Bear payoff, where the dots join across the world */
     if (level === 'papa' && ctxData.threads && ctxData.threads.length) {
